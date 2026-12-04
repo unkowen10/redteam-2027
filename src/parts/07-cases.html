@@ -1,0 +1,110 @@
+<section class="sect sect--cases" id="cases">
+  <div class="wrap">
+    <header class="sect__head">
+      <div class="sect__label"><span>09</span> FIELD NOTES</div>
+      <h2 class="sect__title" data-reveal data-ar="نفس الأربع خطوات، بشر حقيقيين، وفواتير بالمليون.">
+        The same four steps, real people, and invoices in the millions.
+      </h2>
+      <p class="sect__lead" data-reveal data-ar="كل حادثة هنا اتوثقت في تحقيق رسمي أو تقرير جهة تنظيمية. اختارتها لأن كل واحدة منها بتشبه خطوة من اللي لعبته فوق.">
+        Every case here is documented in an official investigation or a regulator's report. They are here because each one mirrors a step you just played.
+      </p>
+    </header>
+
+    <div class="cases">
+      <article class="case" data-reveal>
+        <div class="case__top">
+          <span class="case__year">2015</span>
+          <span class="case__co">TalkTalk</span>
+          <span class="case__mirror">mirrors the SQL injection</span>
+        </div>
+        <h4 class="case__title">Two earlier attempts, zero monitoring</h4>
+        <p class="case__body" data-ar="ثغرة SQL injection في صفحات قديمة من 2009. التحقيق لقى هجمتين سابقتين على نفس الثغرة في يوليو وسبتمبر، الشركة ما خدتش قرار لأن مفيش حد كان بيراقب الويب.">
+          SQL injection in three legacy pages inherited from a 2009 acquisition. The investigation found two earlier SQL injection attempts on the same pages, in July and September, that went unanswered because nobody was watching the web tier.
+        </p>
+        <dl class="case__facts">
+          <div><dt>Exposed</dt><dd>156,959 customers, including 15,656 bank account numbers and sort codes</dd></div>
+          <div><dt>Penalty</dt><dd>&pound;400,000 &mdash; the ICO's largest fine at the time</dd></div>
+          <div><dt>Lesson</dt><dd>A detection you never read is the same as no detection</dd></div>
+        </dl>
+        <a class="case__src" href="https://ico.org.uk/about-the-ico/media-centre/talktalk-cyber-attack-how-the-ico-investigation-unfolded" target="_blank" rel="noopener">ICO &middot; how the investigation unfolded</a>
+      </article>
+
+      <article class="case" data-reveal>
+        <div class="case__top">
+          <span class="case__year">2017</span>
+          <span class="case__co">Equifax</span>
+          <span class="case__mirror">mirrors patch debt</span>
+        </div>
+        <h4 class="case__title">A patch that existed for months</h4>
+        <p class="case__body" data-ar="استغلال ثغرة معروفة في Apache Struts (CVE-2017-5638) على سيرفر dispute portal. التحديث الأمني كان متاح قبل الاختراق، والاختراق نفسه استمر من مايو لآخر يوليو قبل ما يتكشف.">
+          A known Apache Struts flaw (CVE-2017-5638) exploited on a public dispute portal. The security update shipped before the intrusion, and the intrusion itself ran from May to the end of July before anyone noticed.
+        </p>
+        <dl class="case__facts">
+          <div><dt>Exposed</dt><dd>About 147 million US consumers</dd></div>
+          <div><dt>Cost</dt><dd>Settlement of up to $700 million with federal agencies and states</dd></div>
+          <div><dt>Lesson</dt><dd>Patch debt is an exposure with a date on it</dd></div>
+        </dl>
+        <a class="case__src" href="https://thenextweb.com/news/equifax-to-pay-700m-for-breach-that-exposed-147-million-americans-data" target="_blank" rel="noopener">Settlement terms &middot; reporting</a>
+      </article>
+
+      <article class="case" data-reveal>
+        <div class="case__top">
+          <span class="case__year">2018</span>
+          <span class="case__co">British Airways</span>
+          <span class="case__mirror">mirrors the stored script</span>
+        </div>
+        <h4 class="case__title">A script that ran in the checkout</h4>
+        <p class="case__body" data-ar="كود خبيث اتزرع في صفحة الدفع (هجوم Magecart) وقرا بيانات الكروت و هي بتتكتب. مفيش سيرفر اتخترق بالمعنى التقليدي، الصفحة نفسها هي اللي بقت سلاح.">
+          A malicious script planted in the payment page (a Magecart attack) read card details as customers typed them. No server was "hacked" in the classic sense. The page itself became the weapon.
+        </p>
+        <dl class="case__facts">
+          <div><dt>Exposed</dt><dd>Around 400,000 card records</dd></div>
+          <div><dt>Penalty</dt><dd>&pound;20 million from the ICO, reduced from a proposed &pound;183 million</dd></div>
+          <div><dt>Lesson</dt><dd>Integrity of your own JavaScript is a security control</dd></div>
+        </dl>
+        <a class="case__src" href="https://www.theregister.com/security/2020/10/16/british_airways_fined_20m_for_magecart_hack/" target="_blank" rel="noopener">ICO fine &middot; reporting</a>
+      </article>
+
+      <article class="case" data-reveal>
+        <div class="case__top">
+          <span class="case__year">2019</span>
+          <span class="case__co">Capital One</span>
+          <span class="case__mirror">mirrors broken access control</span>
+        </div>
+        <h4 class="case__title">The firewall that let the request through</h4>
+        <p class="case__body" data-ar="طلب واحد اتوجّه لخدمة سحابية بشكل غلط (SSRF) من خلال WAF متظبط غلط، ووصل لبيانات مخزنة. المشكلة مكانتش ثغرة في الكود، كانت إعداد.">
+          One request was pointed at a cloud metadata service through a misconfigured web application firewall and reached stored data. The flaw was not in the application code. It was in the configuration.
+        </p>
+        <dl class="case__facts">
+          <div><dt>Cause</dt><dd>Misconfigured WAF, and risk assessment skipped before moving to the cloud</dd></div>
+          <div><dt>Penalty</dt><dd>$80 million civil money penalty from the OCC</dd></div>
+          <div><dt>Lesson</dt><dd>Access control has to be enforced where the data lives</dd></div>
+        </dl>
+        <a class="case__src" href="https://www.occ.gov/news-issuances/news-releases/2020/nr-occ-2020-101.html" target="_blank" rel="noopener">OCC &middot; penalty announcement</a>
+      </article>
+
+      <article class="case" data-reveal>
+        <div class="case__top">
+          <span class="case__year">2021</span>
+          <span class="case__co">Colonial Pipeline</span>
+          <span class="case__mirror">mirrors lateral movement</span>
+        </div>
+        <h4 class="case__title">One password, one way in, six days down</h4>
+        <p class="case__body" data-ar="حساب VPN قديم بنفس الباسورد اللي اتسرب قبل كده، ومن غير MFA. من الحساب ده وصلوا للشبكة، وقفلوا أنظمة الشركة، ودفعت فدية بـ75 بيتكوين.">
+          A legacy VPN account that reused a password leaked elsewhere, with no MFA. From that one account the attackers reached the corporate network, and the company paid a ransom of 75 bitcoin.
+        </p>
+        <dl class="case__facts">
+          <div><dt>Ransom</dt><dd>75 BTC, about $4.4 million at the time</dd></div>
+          <div><dt>Recovered</dt><dd>63.7 BTC seized by the DOJ, then worth about $2.3 million</dd></div>
+          <div><dt>Lesson</dt><dd>Identity is the perimeter, and one reused password is a door</dd></div>
+        </dl>
+        <a class="case__src" href="https://www.justice.gov/archives/opa/pr/department-justice-seizes-23-million-cryptocurrency-paid-ransomware-extortionists-darkside" target="_blank" rel="noopener">DOJ &middot; ransom seizure</a>
+      </article>
+    </div>
+
+    <p class="cases__note" data-reveal data-ar="الأرقام من التقارير الرسمية اللي في اللينكات. الهدف من القسم ده إن كل خطوة في المحاكاة فوق ليها نسخة حقيقية بتكلفة حقيقية.">
+      The figures come from the official reports linked on each card. The point of this section is that every step in the simulation above has a real counterpart with a real invoice.
+    </p>
+  </div>
+</section>
+

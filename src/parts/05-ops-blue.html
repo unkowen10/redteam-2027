@@ -1,5 +1,42 @@
 
-        <div class="console console--blue" id="blue">
+        <div class="bluehead" id="blue">
+          <div class="sect__label"><span>07</span> BLUE TEAM OPS</div>
+          <h2 class="sect__title" data-reveal data-ar="الكشف خط أنابيب. الاستجابة قرار.">Detection is a pipeline. Response is a decision.</h2>
+          <p class="sect__lead" data-reveal data-ar="كل خطوة في الـ campaign بتولّد إشارة، والإشارة مش بتنقذ حد لوحدها. الفريق اللي بيوصل قبل ما البيانات تتحرك هو اللي بيكسب، وكل دقيقة تأخير بتتسجل في الـ MTTR.">
+            Every step in the campaign produces a signal, and a signal saves nobody on its own. The team that arrives before the data moves is the team that wins, and every minute of delay is recorded in the MTTR.
+          </p>
+        </div>
+
+        <div class="soc" id="soc">
+          <div class="soc__top">
+            <span class="console__lamp console__lamp--cyan" aria-hidden="true"></span>
+            <span class="console__title">SOC CONSOLE</span>
+            <span class="soc__tag" id="soc-tag">listening &middot; 4 sensors</span>
+          </div>
+          <div class="soc__grid">
+            <div class="soc__col">
+              <p class="micro">ALERT FEED</p>
+              <ul class="soc__feed" id="soc-feed">
+                <li class="soc__idle" id="soc-idle">no alerts &middot; attacker idle</li>
+              </ul>
+            </div>
+            <div class="soc__col">
+              <p class="micro">ENDPOINTS &middot; EDR ISOLATION</p>
+              <ul class="soc__hosts" id="soc-hosts"></ul>
+            </div>
+          </div>
+          <div class="soc__tl">
+            <p class="micro">CONTAINMENT TIMELINE</p>
+            <ol class="soc__timeline" id="soc-timeline">
+              <li class="soc__idle">t+00:00 &middot; engagement not started</li>
+            </ol>
+          </div>
+          <p class="soc__note" id="soc-note" data-ar="لو مقفلتش الجهاز اللي اتكشف، السلسلة بتكمل والوقت بيكبر. ده الفرق بين حادثة اتحلت وحادثة اتقررت.">
+            If the host that was detected is never isolated, the chain keeps moving and the clock keeps running. That is the difference between an incident that was handled and one that was accepted.
+          </p>
+        </div>
+
+        <div class="console console--blue">
           <div class="console__head">
             <span class="console__lamp console__lamp--cyan" aria-hidden="true"></span>
             <span class="console__title">BLUE TEAM CONSOLE</span>
@@ -95,7 +132,5 @@ referrer-policy: same-origin</pre>
 
           <div class="console__log console__log--blue" id="blue-log" role="log" aria-live="polite" aria-label="Blue team console output"></div>
         </div>
-      </div>
-    </div>
   </div>
 </section>

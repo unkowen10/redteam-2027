@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RED TEAM OPERATIONS — A 2027 security thesis by Youssef Mostafa</title>
-<meta name="description" content="An interactive graduation project on red teaming: the engagement lifecycle, MITRE ATT&CK, a contained exploit lab with three live vulnerabilities, and a blue team that patches the target in front of you.">
+<meta name="description" content="An interactive graduation project on red teaming: a four-host attack campaign you run yourself, a live exploit lab, a SOC console with real detection gaps, a client-side findings report, and a blue team that only wins when you press the button.">
 <meta name="theme-color" content="#07070A">
 <meta property="og:type" content="website">
 <meta property="og:title" content="RED TEAM OPERATIONS — 2027">
-<meta property="og:description" content="A red team thesis you can play: three live exploits against a mock retail portal, then a blue team that fixes it only when you press the patch button.">
+<meta property="og:description" content="A red team thesis you can play: a four-stage intrusion across a mock network, live exploits, a SOC console, and a defender who only wins if you let them respond.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/alan-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/tajarib.woff2" as="font" type="font/woff2" crossorigin>
@@ -34,19 +34,31 @@
     <nav class="nav__links" aria-label="Sections">
       <a href="#doctrine"><i>01</i>Doctrine</a>
       <a href="#lifecycle"><i>02</i>Lifecycle</a>
-      <a href="#recon"><i>03</i>Recon</a>
       <a href="#killchain"><i>04</i>Kill chain</a>
-      <a href="#ops"><i>05</i>Lab</a>
-      <a href="#blue"><i>06</i>Blue team</a>
-      <a href="#report"><i>07</i>Report</a>
+      <a href="#campaign"><i>05</i>Campaign</a>
+      <a href="#ops"><i>06</i>Lab</a>
+      <a href="#blue"><i>07</i>Blue ops</a>
+      <a href="#report"><i>08</i>Report</a>
+      <a href="#cases"><i>09</i>Cases</a>
     </nav>
 
     <div class="nav__right">
+      <div class="nav__tools">
+        <button type="button" class="toolbtn" id="btn-palette" aria-label="Command palette" title="Command palette (Ctrl K)">
+          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 10l2.5 2.5L7 15M12.5 15H17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button type="button" class="toolbtn" id="btn-sound" aria-pressed="false" aria-label="Sound off" title="Sound (M)">
+          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M4 9.5h3.2L12 5.6v12.8L7.2 14.5H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path class="toolbtn__wave" d="M15.5 9a4.4 4.4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path class="toolbtn__mute" d="M16 9.5l4 5M20 9.5l-4 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+        <button type="button" class="toolbtn" id="btn-purple" aria-pressed="false" aria-label="Purple team mode" title="Purple team mode (P)">
+          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="9" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="15" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        </button>
+      </div>
       <div class="lang" role="group" aria-label="Language / اللغة">
         <button type="button" class="lang__btn is-active" data-lang="en" aria-pressed="true">EN</button>
         <button type="button" class="lang__btn" data-lang="ar" aria-pressed="false">AR</button>
       </div>
-      <a class="btn btn--ghost btn--sm nav__cta" href="#ops">Open the lab</a>
+      <a class="btn btn--ghost btn--sm nav__cta" href="#campaign">Start the campaign</a>
       <button class="nav__burger" id="nav-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-drawer">
         <span></span><span></span>
       </button>
@@ -57,10 +69,12 @@
     <a href="#lifecycle">02 / Lifecycle</a>
     <a href="#recon">03 / Recon</a>
     <a href="#killchain">04 / Kill chain</a>
-    <a href="#ops">05 / Lab</a>
-    <a href="#blue">06 / Blue team</a>
-    <a href="#report">07 / Report</a>
-    <a href="#ethics">08 / Ethics</a>
+    <a href="#campaign">05 / Campaign</a>
+    <a href="#ops">06 / Lab</a>
+    <a href="#blue">07 / Blue ops</a>
+    <a href="#report">08 / Report</a>
+    <a href="#cases">09 / Field notes</a>
+    <a href="#ethics">10 / Ethics</a>
   </div>
   <div class="nav__progress"><span id="progress-bar"></span></div>
 </header>
@@ -74,10 +88,12 @@
     <li data-rail="recon"><span>03</span></li>
     <li data-rail="killchain"><span>04</span></li>
     <li data-rail="tooling"><span>05</span></li>
-    <li data-rail="ops"><span>06</span></li>
-    <li data-rail="blue"><span>07</span></li>
-    <li data-rail="report"><span>08</span></li>
-    <li data-rail="ethics"><span>09</span></li>
+    <li data-rail="campaign"><span>06</span></li>
+    <li data-rail="ops"><span>07</span></li>
+    <li data-rail="blue"><span>08</span></li>
+    <li data-rail="report"><span>09</span></li>
+    <li data-rail="cases"><span>10</span></li>
+    <li data-rail="ethics"><span>11</span></li>
   </ol>
 </aside>
 
@@ -88,6 +104,8 @@
     <div class="hero__floor"></div>
     <div class="hero__glow"></div>
   </div>
+
+  <canvas class="hero__globe" id="hero-globe" aria-hidden="true"></canvas>
 
   <div class="wrap hero__wrap">
     <div class="hero__copy">
@@ -106,17 +124,17 @@
 
       <p class="hero__kicker" data-reveal>AN ADVERSARY SIMULATION, PLAYED TO THE END</p>
 
-      <p class="hero__lead" data-reveal data-ar="معظم عروض الأمن السيبراني بتوصف الهجوم. العرض ده بينفّذه. تلات ثغرات حقيقية، هدف واحد معزول، وفريق Blue Team مش بيكسب غير لما انت تدوس على زرار الإصلاح.">
-        Most security decks describe an attack. This one runs it. Three real vulnerability classes, one contained target, and a defender who can only win if you let them patch.
+      <p class="hero__lead" data-reveal data-ar="معظم عروض الأمن السيبراني بتوصف الهجوم. العرض ده بينفّذه. أربع أجهزة، سلسلة اختراق كاملة انت اللي بتنفّذها خطوة بخطوة، و فريق Blue Team عنده نفس الوقت عشان يوقفها.">
+        Most security decks describe an attack. This one runs it: four hosts, a full intrusion chain you drive step by step, and a defender who only wins if you let them respond.
       </p>
 
       <div class="hero__cta" data-reveal>
-        <a class="btn btn--primary" href="#ops">
-          <span>Enter the lab</span>
+        <a class="btn btn--primary" href="#campaign">
+          <span>Start the campaign</span>
           <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
         <a class="btn btn--ghost" href="#doctrine">Read the doctrine</a>
-        <span class="hero__hint">No sign-in. No install. Everything runs inside this page.</span>
+        <span class="hero__hint">No sign-in. No install. No network calls. Everything runs inside this page.</span>
       </div>
 
       <div class="hero__author" data-reveal>
@@ -158,7 +176,7 @@
 
   <div class="hero__stats">
     <div class="wrap hero__stats-inner">
-      <div class="stat"><b>08</b><span>engagement phases</span></div>
+      <div class="stat"><b>04</b><span>hosts in the chain</span></div>
       <div class="stat"><b>15</b><span>ATT&amp;CK tactics</span></div>
       <div class="stat"><b>03</b><span>live exploits</span></div>
       <div class="stat"><b>01</b><span>defender who can win</span></div>
@@ -496,6 +514,166 @@
   </div>
 </section>
 
+<section class="sect sect--campaign" id="campaign">
+  <div class="wrap">
+    <header class="sect__head sect__head--camp">
+      <div class="sect__label"><span>05</span> THE CAMPAIGN</div>
+      <h2 class="sect__title" data-reveal data-ar="مدخل واحد. أربع أجهزة. الدومين كله في إيد المهاجم.">
+        One way in. Four hosts. A domain in the attacker's hands.
+      </h2>
+      <p class="sect__lead" data-reveal data-ar="ثغرة واحدة بتبقى باج. سلسلة من أربع خطوات بتبقى حادثة. هنا انت اللي بتنفّذ كل خطوة، وفريق الدفاع عنده نفس الوقت اللي عندك عشان يوقفها.">
+        One vulnerability is a bug. A chain of four steps is an incident. You take every step yourself, and the defender has exactly as long as you do to stop it.
+      </p>
+      <div class="ops__rules" data-reveal>
+        <span class="ops__rule"><i></i>4 simulated hosts &middot; no network calls</span>
+        <span class="ops__rule"><i></i>Every step is your action</span>
+        <span class="ops__rule"><i></i>Defender moves change the ending</span>
+      </div>
+    </header>
+
+    <div class="camp" data-depth="6">
+      <div class="camp__left">
+        <div class="map" id="camp-map">
+          <div class="map__top">
+            <span class="micro">NETWORK / NILECART-DEMO</span>
+            <span class="map__state" id="map-state">attacker idle</span>
+          </div>
+
+          <div class="map__canvas">
+            <svg class="map__links" viewBox="0 0 560 400" preserveAspectRatio="none" aria-hidden="true">
+              <path class="lnk" id="lnk-1" d="M112 96 H448" />
+              <path class="lnk" id="lnk-2" d="M448 96 V304" />
+              <path class="lnk" id="lnk-3" d="M448 304 H112" />
+              <circle class="pkt" id="pkt" r="3.5" cx="112" cy="96" opacity="0" />
+            </svg>
+
+            <button type="button" class="hnode" data-host="portal" style="--x:20%;--y:24%" aria-describedby="host-portal-role">
+              <span class="hnode__ring" aria-hidden="true"></span>
+              <span class="hnode__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="15" height="15"><rect x="3" y="4" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 20h8M12 17v3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+              </span>
+              <span class="hnode__name">portal</span>
+              <span class="hnode__role" id="host-portal-role">DMZ</span>
+              <span class="hnode__state" data-nodestate>clean</span>
+            </button>
+
+            <button type="button" class="hnode" data-host="api" style="--x:80%;--y:24%">
+              <span class="hnode__ring" aria-hidden="true"></span>
+              <span class="hnode__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="15" height="15"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="7" cy="7" r="1.6" fill="currentColor"/><circle cx="7" cy="12" r="1.6" fill="currentColor"/><circle cx="7" cy="17" r="1.6" fill="currentColor"/></svg>
+              </span>
+              <span class="hnode__name">admin-api</span>
+              <span class="hnode__role">internal</span>
+              <span class="hnode__state" data-nodestate>clean</span>
+            </button>
+
+            <button type="button" class="hnode" data-host="share" style="--x:80%;--y:76%">
+              <span class="hnode__ring" aria-hidden="true"></span>
+              <span class="hnode__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="15" height="15"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h4l2 2.5h6.5A2.5 2.5 0 0 1 20.5 11v6A2.5 2.5 0 0 1 18 19.5H5.5A2.5 2.5 0 0 1 3 17z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+              </span>
+              <span class="hnode__name">fileshare</span>
+              <span class="hnode__role">internal</span>
+              <span class="hnode__state" data-nodestate>clean</span>
+            </button>
+
+            <button type="button" class="hnode hnode--crown" data-host="dc" style="--x:20%;--y:76%">
+              <span class="hnode__ring" aria-hidden="true"></span>
+              <span class="hnode__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="15" height="15"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7.5v4.5l3 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </span>
+              <span class="hnode__name">dc-01</span>
+              <span class="hnode__role">crown jewels</span>
+              <span class="hnode__state" data-nodestate>clean</span>
+            </button>
+          </div>
+
+          <div class="map__foot">
+            <span class="micro" id="map-hint">pick a host to inspect it</span>
+            <span class="map__count" id="map-count">0 / 4 compromised</span>
+          </div>
+        </div>
+
+        <div class="score" id="score" aria-live="polite">
+          <div class="score__cell">
+            <span class="micro">ENGAGEMENT CLOCK</span>
+            <b id="sc-clock">t+00:00</b>
+          </div>
+          <div class="score__cell">
+            <span class="micro">HOSTS</span>
+            <b id="sc-hosts">0<i>/4</i></b>
+          </div>
+          <div class="score__cell">
+            <span class="micro">DETECTIONS</span>
+            <b id="sc-det">0<i>/4</i></b>
+          </div>
+          <div class="score__cell">
+            <span class="micro">MTTR</span>
+            <b id="sc-mttr">&mdash;</b>
+          </div>
+          <div class="score__cell score__cell--wide">
+            <span class="micro">VERDICT</span>
+            <b id="sc-verdict" class="score__verdict">not started</b>
+          </div>
+        </div>
+      </div>
+
+      <div class="camp__right">
+        <div class="camp__head">
+          <div class="camp__head-l">
+            <span class="micro" id="stage-kicker">STAGE 01 / 04</span>
+            <h3 class="camp__title" id="stage-title">Foothold on the portal</h3>
+          </div>
+          <div class="camp__head-r">
+            <span class="chip chip--purple" id="purple-chip" hidden>PURPLE</span>
+            <span class="chip chip--crit" id="stage-sev">CRITICAL</span>
+          </div>
+        </div>
+
+        <p class="camp__desc" id="stage-desc"></p>
+
+        <dl class="camp__spec">
+          <div><dt>Host</dt><dd id="stage-host">portal &middot; 10.10.1.20</dd></div>
+          <div><dt>Technique</dt><dd id="stage-tech">T1190 &middot; Exploit Public-Facing Application</dd></div>
+          <div><dt>Tactic</dt><dd id="stage-tactic">TA0001 &middot; Initial Access</dd></div>
+          <div><dt>Detected</dt><dd id="stage-det">no telemetry yet</dd></div>
+        </dl>
+
+        <div class="camp__actions">
+          <button type="button" class="btn btn--attack" id="stage-run">Exploit the login</button>
+          <button type="button" class="btn btn--ghost btn--sm" id="stage-reset" hidden>Reset campaign</button>
+        </div>
+
+        <div class="camp__result" id="stage-result" hidden>
+          <div class="ev">
+            <p class="micro">ATTACKER VIEW</p>
+            <ul class="ev__list" id="ev-attacker"></ul>
+          </div>
+          <div class="ev ev--def">
+            <p class="micro">DEFENDER VIEW</p>
+            <ul class="ev__list" id="ev-defender"></ul>
+          </div>
+        </div>
+
+        <div class="camp__chain" id="camp-chain">
+          <p class="micro">CHAIN</p>
+          <ol id="chain-list"></ol>
+        </div>
+
+        <div class="camp__verdict" id="camp-verdict" hidden>
+          <div class="verdict__top">
+            <span class="micro">ENGAGEMENT VERDICT</span>
+            <span class="verdict__stamp" id="verdict-stamp">CONTAINED</span>
+          </div>
+          <p class="verdict__line" id="verdict-line"></p>
+          <ul class="verdict__facts" id="verdict-facts"></ul>
+          <button type="button" class="btn btn--ghost btn--sm" id="verdict-report">Generate the findings report</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 
 <section class="sect sect--ops" id="ops">
   <div class="wrap">
@@ -714,9 +892,48 @@
             <button type="button" class="linkbtn" id="reset-lab" data-ar="تصفير الجلسة">reset session</button>
           </div>
         </div>
+        </div>
+      </div>
 
 
-        <div class="console console--blue" id="blue">
+        <div class="bluehead" id="blue">
+          <div class="sect__label"><span>07</span> BLUE TEAM OPS</div>
+          <h2 class="sect__title" data-reveal data-ar="الكشف خط أنابيب. الاستجابة قرار.">Detection is a pipeline. Response is a decision.</h2>
+          <p class="sect__lead" data-reveal data-ar="كل خطوة في الـ campaign بتولّد إشارة، والإشارة مش بتنقذ حد لوحدها. الفريق اللي بيوصل قبل ما البيانات تتحرك هو اللي بيكسب، وكل دقيقة تأخير بتتسجل في الـ MTTR.">
+            Every step in the campaign produces a signal, and a signal saves nobody on its own. The team that arrives before the data moves is the team that wins, and every minute of delay is recorded in the MTTR.
+          </p>
+        </div>
+
+        <div class="soc" id="soc">
+          <div class="soc__top">
+            <span class="console__lamp console__lamp--cyan" aria-hidden="true"></span>
+            <span class="console__title">SOC CONSOLE</span>
+            <span class="soc__tag" id="soc-tag">listening &middot; 4 sensors</span>
+          </div>
+          <div class="soc__grid">
+            <div class="soc__col">
+              <p class="micro">ALERT FEED</p>
+              <ul class="soc__feed" id="soc-feed">
+                <li class="soc__idle" id="soc-idle">no alerts &middot; attacker idle</li>
+              </ul>
+            </div>
+            <div class="soc__col">
+              <p class="micro">ENDPOINTS &middot; EDR ISOLATION</p>
+              <ul class="soc__hosts" id="soc-hosts"></ul>
+            </div>
+          </div>
+          <div class="soc__tl">
+            <p class="micro">CONTAINMENT TIMELINE</p>
+            <ol class="soc__timeline" id="soc-timeline">
+              <li class="soc__idle">t+00:00 &middot; engagement not started</li>
+            </ol>
+          </div>
+          <p class="soc__note" id="soc-note" data-ar="لو مقفلتش الجهاز اللي اتكشف، السلسلة بتكمل والوقت بيكبر. ده الفرق بين حادثة اتحلت وحادثة اتقررت.">
+            If the host that was detected is never isolated, the chain keeps moving and the clock keeps running. That is the difference between an incident that was handled and one that was accepted.
+          </p>
+        </div>
+
+        <div class="console console--blue">
           <div class="console__head">
             <span class="console__lamp console__lamp--cyan" aria-hidden="true"></span>
             <span class="console__title">BLUE TEAM CONSOLE</span>
@@ -812,8 +1029,6 @@ referrer-policy: same-origin</pre>
 
           <div class="console__log console__log--blue" id="blue-log" role="log" aria-live="polite" aria-label="Blue team console output"></div>
         </div>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -821,7 +1036,7 @@ referrer-policy: same-origin</pre>
 <section class="sect sect--report" id="report">
   <div class="wrap">
     <header class="sect__head">
-      <div class="sect__label"><span>07</span> REPORTING</div>
+      <div class="sect__label"><span>08</span> REPORTING</div>
       <h2 class="sect__title" data-reveal data-ar="النتيجة اللي من غير أثر على البيزنس هي كلام.">A finding without a business consequence is a rumour.</h2>
       <p class="sect__lead" data-reveal data-ar="التقرير بيتكتب مرتين: مرة للمدير اللي بيوافق على الميزانية، ومرة للمهندس اللي هيفتح الكود. نفس الحقيقة، لغتين مختلفتين.">
         A report is written twice: once for the director who approves the budget, once for the engineer who opens the code. Same truth, two languages.
@@ -903,13 +1118,166 @@ referrer-policy: same-origin</pre>
       </div>
     </div>
   </div>
+
+    <div class="gen" id="gen" data-reveal>
+      <div class="gen__copy">
+        <p class="micro">CLIENT-SIDE DELIVERABLE</p>
+        <h3 class="gen__title">Generate the engagement report</h3>
+        <p class="gen__lead" data-ar="التقرير بيتبني في المتصفح من اللي عملته انت في الصفحة دي: النتائج، الخط الزمني، الأثر، والإصلاح. مفيش سيرفر، مفيش رفع، ومفيش بيانات بتطلع من الجهاز.">
+          The report is built in your browser from what you actually did on this page: the findings, the evidence timeline, the impact, and the remediation. No server, no upload, nothing leaves the device.
+        </p>
+        <ul class="gen__meta">
+          <li><span>Format</span><b>PDF 1.4 &middot; 3 pages</b></li>
+          <li><span>Source</span><b id="gen-source">campaign + lab state</b></li>
+          <li><span>Integrity</span><b id="gen-hash">SHA-256 &middot; computed on export</b></li>
+        </ul>
+        <div class="gen__actions">
+          <button type="button" class="btn btn--primary" id="gen-pdf">
+            <span>Generate PDF</span>
+            <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button type="button" class="btn btn--ghost btn--sm" id="gen-fill">Run the campaign first</button>
+        </div>
+        <p class="gen__note" id="gen-note">Nothing generated yet. The export always reflects the current state of the page.</p>
+      </div>
+
+      <div class="gen__preview" aria-hidden="true">
+        <div class="sheet">
+          <div class="sheet__head">
+            <span>NILECART &middot; ENGAGEMENT REPORT</span>
+            <span id="sheet-ref">RT-2027-001</span>
+          </div>
+          <div class="sheet__body" id="sheet-body">
+            <div class="sheet__line sheet__line--title"></div>
+            <div class="sheet__line"></div>
+            <div class="sheet__line sheet__line--sm"></div>
+            <div class="sheet__row"><span>VULN-01</span><span>SQL injection</span><span class="sev sev--crit">Critical</span></div>
+            <div class="sheet__row"><span>VULN-02</span><span>Stored XSS</span><span class="sev sev--high">High</span></div>
+            <div class="sheet__row"><span>VULN-03</span><span>IDOR</span><span class="sev sev--high">High</span></div>
+            <div class="sheet__line sheet__line--sm"></div>
+            <div class="sheet__line"></div>
+          </div>
+          <div class="sheet__foot"><span id="sheet-stamp">UNSIGNED</span><span>1 / 3</span></div>
+        </div>
+      </div>
+    </div>
+</section>
+
+<section class="sect sect--cases" id="cases">
+  <div class="wrap">
+    <header class="sect__head">
+      <div class="sect__label"><span>09</span> FIELD NOTES</div>
+      <h2 class="sect__title" data-reveal data-ar="نفس الأربع خطوات، بشر حقيقيين، وفواتير بالمليون.">
+        The same four steps, real people, and invoices in the millions.
+      </h2>
+      <p class="sect__lead" data-reveal data-ar="كل حادثة هنا اتوثقت في تحقيق رسمي أو تقرير جهة تنظيمية. اختارتها لأن كل واحدة منها بتشبه خطوة من اللي لعبته فوق.">
+        Every case here is documented in an official investigation or a regulator's report. They are here because each one mirrors a step you just played.
+      </p>
+    </header>
+
+    <div class="cases">
+      <article class="case" data-reveal>
+        <div class="case__top">
+          <span class="case__year">2015</span>
+          <span class="case__co">TalkTalk</span>
+          <span class="case__mirror">mirrors the SQL injection</span>
+        </div>
+        <h4 class="case__title">Two earlier attempts, zero monitoring</h4>
+        <p class="case__body" data-ar="ثغرة SQL injection في صفحات قديمة من 2009. التحقيق لقى هجمتين سابقتين على نفس الثغرة في يوليو وسبتمبر، الشركة ما خدتش قرار لأن مفيش حد كان بيراقب الويب.">
+          SQL injection in three legacy pages inherited from a 2009 acquisition. The investigation found two earlier SQL injection attempts on the same pages, in July and September, that went unanswered because nobody was watching the web tier.
+        </p>
+        <dl class="case__facts">
+          <div><dt>Exposed</dt><dd>156,959 customers, including 15,656 bank account numbers and sort codes</dd></div>
+          <div><dt>Penalty</dt><dd>&pound;400,000 &mdash; the ICO's largest fine at the time</dd></div>
+          <div><dt>Lesson</dt><dd>A detection you never read is the same as no detection</dd></div>
+        </dl>
+        <a class="case__src" href="https://ico.org.uk/about-the-ico/media-centre/talktalk-cyber-attack-how-the-ico-investigation-unfolded" target="_blank" rel="noopener">ICO &middot; how the investigation unfolded</a>
+      </article>
+
+      <article class="case" data-reveal>
+        <div class="case__top">
+          <span class="case__year">2017</span>
+          <span class="case__co">Equifax</span>
+          <span class="case__mirror">mirrors patch debt</span>
+        </div>
+        <h4 class="case__title">A patch that existed for months</h4>
+        <p class="case__body" data-ar="استغلال ثغرة معروفة في Apache Struts (CVE-2017-5638) على سيرفر dispute portal. التحديث الأمني كان متاح قبل الاختراق، والاختراق نفسه استمر من مايو لآخر يوليو قبل ما يتكشف.">
+          A known Apache Struts flaw (CVE-2017-5638) exploited on a public dispute portal. The security update shipped before the intrusion, and the intrusion itself ran from May to the end of July before anyone noticed.
+        </p>
+        <dl class="case__facts">
+          <div><dt>Exposed</dt><dd>About 147 million US consumers</dd></div>
+          <div><dt>Cost</dt><dd>Settlement of up to $700 million with federal agencies and states</dd></div>
+          <div><dt>Lesson</dt><dd>Patch debt is an exposure with a date on it</dd></div>
+        </dl>
+        <a class="case__src" href="https://thenextweb.com/news/equifax-to-pay-700m-for-breach-that-exposed-147-million-americans-data" target="_blank" rel="noopener">Settlement terms &middot; reporting</a>
+      </article>
+
+      <article class="case" data-reveal>
+        <div class="case__top">
+          <span class="case__year">2018</span>
+          <span class="case__co">British Airways</span>
+          <span class="case__mirror">mirrors the stored script</span>
+        </div>
+        <h4 class="case__title">A script that ran in the checkout</h4>
+        <p class="case__body" data-ar="كود خبيث اتزرع في صفحة الدفع (هجوم Magecart) وقرا بيانات الكروت و هي بتتكتب. مفيش سيرفر اتخترق بالمعنى التقليدي، الصفحة نفسها هي اللي بقت سلاح.">
+          A malicious script planted in the payment page (a Magecart attack) read card details as customers typed them. No server was "hacked" in the classic sense. The page itself became the weapon.
+        </p>
+        <dl class="case__facts">
+          <div><dt>Exposed</dt><dd>Around 400,000 card records</dd></div>
+          <div><dt>Penalty</dt><dd>&pound;20 million from the ICO, reduced from a proposed &pound;183 million</dd></div>
+          <div><dt>Lesson</dt><dd>Integrity of your own JavaScript is a security control</dd></div>
+        </dl>
+        <a class="case__src" href="https://www.theregister.com/security/2020/10/16/british_airways_fined_20m_for_magecart_hack/" target="_blank" rel="noopener">ICO fine &middot; reporting</a>
+      </article>
+
+      <article class="case" data-reveal>
+        <div class="case__top">
+          <span class="case__year">2019</span>
+          <span class="case__co">Capital One</span>
+          <span class="case__mirror">mirrors broken access control</span>
+        </div>
+        <h4 class="case__title">The firewall that let the request through</h4>
+        <p class="case__body" data-ar="طلب واحد اتوجّه لخدمة سحابية بشكل غلط (SSRF) من خلال WAF متظبط غلط، ووصل لبيانات مخزنة. المشكلة مكانتش ثغرة في الكود، كانت إعداد.">
+          One request was pointed at a cloud metadata service through a misconfigured web application firewall and reached stored data. The flaw was not in the application code. It was in the configuration.
+        </p>
+        <dl class="case__facts">
+          <div><dt>Cause</dt><dd>Misconfigured WAF, and risk assessment skipped before moving to the cloud</dd></div>
+          <div><dt>Penalty</dt><dd>$80 million civil money penalty from the OCC</dd></div>
+          <div><dt>Lesson</dt><dd>Access control has to be enforced where the data lives</dd></div>
+        </dl>
+        <a class="case__src" href="https://www.occ.gov/news-issuances/news-releases/2020/nr-occ-2020-101.html" target="_blank" rel="noopener">OCC &middot; penalty announcement</a>
+      </article>
+
+      <article class="case" data-reveal>
+        <div class="case__top">
+          <span class="case__year">2021</span>
+          <span class="case__co">Colonial Pipeline</span>
+          <span class="case__mirror">mirrors lateral movement</span>
+        </div>
+        <h4 class="case__title">One password, one way in, six days down</h4>
+        <p class="case__body" data-ar="حساب VPN قديم بنفس الباسورد اللي اتسرب قبل كده، ومن غير MFA. من الحساب ده وصلوا للشبكة، وقفلوا أنظمة الشركة، ودفعت فدية بـ75 بيتكوين.">
+          A legacy VPN account that reused a password leaked elsewhere, with no MFA. From that one account the attackers reached the corporate network, and the company paid a ransom of 75 bitcoin.
+        </p>
+        <dl class="case__facts">
+          <div><dt>Ransom</dt><dd>75 BTC, about $4.4 million at the time</dd></div>
+          <div><dt>Recovered</dt><dd>63.7 BTC seized by the DOJ, then worth about $2.3 million</dd></div>
+          <div><dt>Lesson</dt><dd>Identity is the perimeter, and one reused password is a door</dd></div>
+        </dl>
+        <a class="case__src" href="https://www.justice.gov/archives/opa/pr/department-justice-seizes-23-million-cryptocurrency-paid-ransomware-extortionists-darkside" target="_blank" rel="noopener">DOJ &middot; ransom seizure</a>
+      </article>
+    </div>
+
+    <p class="cases__note" data-reveal data-ar="الأرقام من التقارير الرسمية اللي في اللينكات. الهدف من القسم ده إن كل خطوة في المحاكاة فوق ليها نسخة حقيقية بتكلفة حقيقية.">
+      The figures come from the official reports linked on each card. The point of this section is that every step in the simulation above has a real counterpart with a real invoice.
+    </p>
+  </div>
 </section>
 
 <section class="sect sect--ethics" id="ethics">
   <div class="wrap">
     <div class="ethics">
       <div class="ethics__head">
-        <div class="sect__label"><span>08</span> LEGAL &amp; ETHICS</div>
+        <div class="sect__label"><span>10</span> LEGAL &amp; ETHICS</div>
         <h2 class="sect__title" data-reveal data-ar="الفرق الوحيد بين Red Team ومجرم هو توقيع.">The only difference between a red team and a criminal is a signature.</h2>
       </div>
 
@@ -968,9 +1336,9 @@ referrer-policy: same-origin</pre>
         <div>
           <span class="micro">CONTENTS</span>
           <a href="#doctrine">Doctrine</a>
-          <a href="#lifecycle">Lifecycle</a>
-          <a href="#killchain">Kill chain</a>
+          <a href="#campaign">Campaign</a>
           <a href="#ops">The lab</a>
+          <a href="#cases">Field notes</a>
         </div>
         <div>
           <span class="micro">SOURCES</span>
@@ -998,5 +1366,44 @@ referrer-policy: same-origin</pre>
 </footer>
 
 <script src="assets/app.js"></script>
+
+<div class="palette" id="palette" hidden>
+  <div class="palette__scrim" data-close></div>
+  <div class="palette__box" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="palette__input-row">
+      <span class="palette__prompt" aria-hidden="true">&gt;</span>
+      <input type="text" id="palette-input" class="palette__input" placeholder="Jump to a section or run a command" autocomplete="off" spellcheck="false">
+      <kbd class="palette__esc">ESC</kbd>
+    </div>
+    <ul class="palette__list" id="palette-list" role="listbox"></ul>
+    <div class="palette__foot">
+      <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> move</span>
+      <span><kbd>&crarr;</kbd> run</span>
+      <span id="palette-hint">sections, purple mode, sound, report</span>
+    </div>
+  </div>
+</div>
+
+<div class="keys" id="keys" hidden>
+  <div class="palette__scrim" data-close></div>
+  <div class="keys__box" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts">
+    <div class="keys__head">
+      <span class="micro">KEYBOARD</span>
+      <button type="button" class="keys__x" data-close aria-label="Close">ESC</button>
+    </div>
+    <ul class="keys__list">
+      <li><kbd>Ctrl</kbd><kbd>K</kbd><span>Command palette</span></li>
+      <li><kbd>J</kbd><span>Next section</span></li>
+      <li><kbd>K</kbd><span>Previous section</span></li>
+      <li><kbd>P</kbd><span>Purple team mode</span></li>
+      <li><kbd>M</kbd><span>Sound on / off</span></li>
+      <li><kbd>R</kbd><span>Reset the campaign</span></li>
+      <li><kbd>G</kbd><span>Generate the report</span></li>
+      <li><kbd>?</kbd><span>This panel</span></li>
+    </ul>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 </body>
 </html>

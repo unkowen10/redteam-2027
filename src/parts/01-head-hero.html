@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RED TEAM OPERATIONS — A 2027 security thesis by Youssef Mostafa</title>
-<meta name="description" content="An interactive graduation project on red teaming: the engagement lifecycle, MITRE ATT&CK, a contained exploit lab with three live vulnerabilities, and a blue team that patches the target in front of you.">
+<meta name="description" content="An interactive graduation project on red teaming: a four-host attack campaign you run yourself, a live exploit lab, a SOC console with real detection gaps, a client-side findings report, and a blue team that only wins when you press the button.">
 <meta name="theme-color" content="#07070A">
 <meta property="og:type" content="website">
 <meta property="og:title" content="RED TEAM OPERATIONS — 2027">
-<meta property="og:description" content="A red team thesis you can play: three live exploits against a mock retail portal, then a blue team that fixes it only when you press the patch button.">
+<meta property="og:description" content="A red team thesis you can play: a four-stage intrusion across a mock network, live exploits, a SOC console, and a defender who only wins if you let them respond.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/alan-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/tajarib.woff2" as="font" type="font/woff2" crossorigin>
@@ -34,19 +34,31 @@
     <nav class="nav__links" aria-label="Sections">
       <a href="#doctrine"><i>01</i>Doctrine</a>
       <a href="#lifecycle"><i>02</i>Lifecycle</a>
-      <a href="#recon"><i>03</i>Recon</a>
       <a href="#killchain"><i>04</i>Kill chain</a>
-      <a href="#ops"><i>05</i>Lab</a>
-      <a href="#blue"><i>06</i>Blue team</a>
-      <a href="#report"><i>07</i>Report</a>
+      <a href="#campaign"><i>05</i>Campaign</a>
+      <a href="#ops"><i>06</i>Lab</a>
+      <a href="#blue"><i>07</i>Blue ops</a>
+      <a href="#report"><i>08</i>Report</a>
+      <a href="#cases"><i>09</i>Cases</a>
     </nav>
 
     <div class="nav__right">
+      <div class="nav__tools">
+        <button type="button" class="toolbtn" id="btn-palette" aria-label="Command palette" title="Command palette (Ctrl K)">
+          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 10l2.5 2.5L7 15M12.5 15H17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button type="button" class="toolbtn" id="btn-sound" aria-pressed="false" aria-label="Sound off" title="Sound (M)">
+          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M4 9.5h3.2L12 5.6v12.8L7.2 14.5H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path class="toolbtn__wave" d="M15.5 9a4.4 4.4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path class="toolbtn__mute" d="M16 9.5l4 5M20 9.5l-4 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+        <button type="button" class="toolbtn" id="btn-purple" aria-pressed="false" aria-label="Purple team mode" title="Purple team mode (P)">
+          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="9" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="15" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        </button>
+      </div>
       <div class="lang" role="group" aria-label="Language / اللغة">
         <button type="button" class="lang__btn is-active" data-lang="en" aria-pressed="true">EN</button>
         <button type="button" class="lang__btn" data-lang="ar" aria-pressed="false">AR</button>
       </div>
-      <a class="btn btn--ghost btn--sm nav__cta" href="#ops">Open the lab</a>
+      <a class="btn btn--ghost btn--sm nav__cta" href="#campaign">Start the campaign</a>
       <button class="nav__burger" id="nav-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-drawer">
         <span></span><span></span>
       </button>
@@ -57,10 +69,12 @@
     <a href="#lifecycle">02 / Lifecycle</a>
     <a href="#recon">03 / Recon</a>
     <a href="#killchain">04 / Kill chain</a>
-    <a href="#ops">05 / Lab</a>
-    <a href="#blue">06 / Blue team</a>
-    <a href="#report">07 / Report</a>
-    <a href="#ethics">08 / Ethics</a>
+    <a href="#campaign">05 / Campaign</a>
+    <a href="#ops">06 / Lab</a>
+    <a href="#blue">07 / Blue ops</a>
+    <a href="#report">08 / Report</a>
+    <a href="#cases">09 / Field notes</a>
+    <a href="#ethics">10 / Ethics</a>
   </div>
   <div class="nav__progress"><span id="progress-bar"></span></div>
 </header>
@@ -74,10 +88,12 @@
     <li data-rail="recon"><span>03</span></li>
     <li data-rail="killchain"><span>04</span></li>
     <li data-rail="tooling"><span>05</span></li>
-    <li data-rail="ops"><span>06</span></li>
-    <li data-rail="blue"><span>07</span></li>
-    <li data-rail="report"><span>08</span></li>
-    <li data-rail="ethics"><span>09</span></li>
+    <li data-rail="campaign"><span>06</span></li>
+    <li data-rail="ops"><span>07</span></li>
+    <li data-rail="blue"><span>08</span></li>
+    <li data-rail="report"><span>09</span></li>
+    <li data-rail="cases"><span>10</span></li>
+    <li data-rail="ethics"><span>11</span></li>
   </ol>
 </aside>
 
@@ -88,6 +104,8 @@
     <div class="hero__floor"></div>
     <div class="hero__glow"></div>
   </div>
+
+  <canvas class="hero__globe" id="hero-globe" aria-hidden="true"></canvas>
 
   <div class="wrap hero__wrap">
     <div class="hero__copy">
@@ -106,17 +124,17 @@
 
       <p class="hero__kicker" data-reveal>AN ADVERSARY SIMULATION, PLAYED TO THE END</p>
 
-      <p class="hero__lead" data-reveal data-ar="معظم عروض الأمن السيبراني بتوصف الهجوم. العرض ده بينفّذه. تلات ثغرات حقيقية، هدف واحد معزول، وفريق Blue Team مش بيكسب غير لما انت تدوس على زرار الإصلاح.">
-        Most security decks describe an attack. This one runs it. Three real vulnerability classes, one contained target, and a defender who can only win if you let them patch.
+      <p class="hero__lead" data-reveal data-ar="معظم عروض الأمن السيبراني بتوصف الهجوم. العرض ده بينفّذه. أربع أجهزة، سلسلة اختراق كاملة انت اللي بتنفّذها خطوة بخطوة، و فريق Blue Team عنده نفس الوقت عشان يوقفها.">
+        Most security decks describe an attack. This one runs it: four hosts, a full intrusion chain you drive step by step, and a defender who only wins if you let them respond.
       </p>
 
       <div class="hero__cta" data-reveal>
-        <a class="btn btn--primary" href="#ops">
-          <span>Enter the lab</span>
+        <a class="btn btn--primary" href="#campaign">
+          <span>Start the campaign</span>
           <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
         <a class="btn btn--ghost" href="#doctrine">Read the doctrine</a>
-        <span class="hero__hint">No sign-in. No install. Everything runs inside this page.</span>
+        <span class="hero__hint">No sign-in. No install. No network calls. Everything runs inside this page.</span>
       </div>
 
       <div class="hero__author" data-reveal>
@@ -158,7 +176,7 @@
 
   <div class="hero__stats">
     <div class="wrap hero__stats-inner">
-      <div class="stat"><b>08</b><span>engagement phases</span></div>
+      <div class="stat"><b>04</b><span>hosts in the chain</span></div>
       <div class="stat"><b>15</b><span>ATT&amp;CK tactics</span></div>
       <div class="stat"><b>03</b><span>live exploits</span></div>
       <div class="stat"><b>01</b><span>defender who can win</span></div>

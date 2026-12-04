@@ -1,96 +1,8 @@
-
-<section class="sect sect--report" id="report">
-  <div class="wrap">
-    <header class="sect__head">
-      <div class="sect__label"><span>07</span> REPORTING</div>
-      <h2 class="sect__title" data-reveal data-ar="النتيجة اللي من غير أثر على البيزنس هي كلام.">A finding without a business consequence is a rumour.</h2>
-      <p class="sect__lead" data-reveal data-ar="التقرير بيتكتب مرتين: مرة للمدير اللي بيوافق على الميزانية، ومرة للمهندس اللي هيفتح الكود. نفس الحقيقة، لغتين مختلفتين.">
-        A report is written twice: once for the director who approves the budget, once for the engineer who opens the code. Same truth, two languages.
-      </p>
-    </header>
-
-    <div class="report" data-reveal>
-      <div class="report__table" role="table" aria-label="Findings register">
-        <div class="report__row report__row--head" role="row">
-          <span role="columnheader">ID</span>
-          <span role="columnheader">Finding</span>
-          <span role="columnheader">Severity</span>
-          <span role="columnheader">Business impact</span>
-          <span role="columnheader">Fix</span>
-          <span role="columnheader">SLA</span>
-        </div>
-        <div class="report__row" role="row">
-          <span>VULN-01</span><span>SQL injection · login</span>
-          <span><i class="sev sev--crit">Critical</i></span>
-          <span>Full customer table, administrator session</span>
-          <span>Parameterized queries</span><span>24 h</span>
-        </div>
-        <div class="report__row" role="row">
-          <span>VULN-02</span><span>Stored XSS · feedback</span>
-          <span><i class="sev sev--high">High</i></span>
-          <span>Script runs for every visitor, sessions exposed</span>
-          <span>Output encoding, CSP</span><span>7 d</span>
-        </div>
-        <div class="report__row" role="row">
-          <span>VULN-03</span><span>IDOR · orders</span>
-          <span><i class="sev sev--high">High</i></span>
-          <span>Addresses, phone numbers, card fragments</span>
-          <span>Server-side ownership check</span><span>7 d</span>
-        </div>
-        <div class="report__row" role="row">
-          <span>VULN-04</span><span>Verbose error pages</span>
-          <span><i class="sev sev--med">Medium</i></span>
-          <span>Schema and stack traces handed to attackers</span>
-          <span>Generic errors, internal logging</span><span>30 d</span>
-        </div>
-        <div class="report__row" role="row">
-          <span>VULN-05</span><span>No login rate limit</span>
-          <span><i class="sev sev--med">Medium</i></span>
-          <span>Credential stuffing at scale</span>
-          <span>Throttling, lockout, MFA</span><span>30 d</span>
-        </div>
-        <div class="report__row" role="row">
-          <span>VULN-06</span><span>Missing security headers</span>
-          <span><i class="sev sev--low">Low</i></span>
-          <span>Clickjacking, referrer leakage</span>
-          <span>Header baseline at the edge</span><span>90 d</span>
-        </div>
-      </div>
-
-      <div class="report__side">
-        <div class="report__anatomy">
-          <p class="micro">REPORT ANATOMY</p>
-          <ol>
-            <li><b>Executive summary</b><span>Two paragraphs a board member can repeat.</span></li>
-            <li><b>Attack narrative</b><span>The story in order, with timestamps.</span></li>
-            <li><b>Findings</b><span>Reproduction steps, evidence, impact.</span></li>
-            <li><b>Detection gaps</b><span>What the SOC did and did not see.</span></li>
-            <li><b>Remediation</b><span>Owner, effort, deadline per finding.</span></li>
-            <li><b>Retest</b><span>Proof that the fix holds.</span></li>
-          </ol>
-        </div>
-        <div class="report__score">
-          <p class="micro">SEVERITY IS A CONVERSATION</p>
-          <p data-ar="الـ CVSS بيقيس شدة الثغرة تقنياً. القرار بياخد في اعتباره كمان: البيانات اللي ممكن تتسرب، الأنظمة اللي بتوصلها، والوقت اللي محتاجه المهاجم.">
-            CVSS measures technical severity. The decision also weighs which data is reachable, which systems sit behind it, and how much time an attacker needs.
-          </p>
-          <div class="report__bands">
-            <span><i class="sev sev--crit">Critical</i> breach now</span>
-            <span><i class="sev sev--high">High</i> breach soon</span>
-            <span><i class="sev sev--med">Medium</i> needs a precondition</span>
-            <span><i class="sev sev--low">Low</i> hygiene</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="sect sect--ethics" id="ethics">
   <div class="wrap">
     <div class="ethics">
       <div class="ethics__head">
-        <div class="sect__label"><span>08</span> LEGAL &amp; ETHICS</div>
+        <div class="sect__label"><span>10</span> LEGAL &amp; ETHICS</div>
         <h2 class="sect__title" data-reveal data-ar="الفرق الوحيد بين Red Team ومجرم هو توقيع.">The only difference between a red team and a criminal is a signature.</h2>
       </div>
 
@@ -149,9 +61,9 @@
         <div>
           <span class="micro">CONTENTS</span>
           <a href="#doctrine">Doctrine</a>
-          <a href="#lifecycle">Lifecycle</a>
-          <a href="#killchain">Kill chain</a>
+          <a href="#campaign">Campaign</a>
           <a href="#ops">The lab</a>
+          <a href="#cases">Field notes</a>
         </div>
         <div>
           <span class="micro">SOURCES</span>
@@ -179,5 +91,44 @@
 </footer>
 
 <script src="assets/app.js"></script>
+
+<div class="palette" id="palette" hidden>
+  <div class="palette__scrim" data-close></div>
+  <div class="palette__box" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="palette__input-row">
+      <span class="palette__prompt" aria-hidden="true">&gt;</span>
+      <input type="text" id="palette-input" class="palette__input" placeholder="Jump to a section or run a command" autocomplete="off" spellcheck="false">
+      <kbd class="palette__esc">ESC</kbd>
+    </div>
+    <ul class="palette__list" id="palette-list" role="listbox"></ul>
+    <div class="palette__foot">
+      <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> move</span>
+      <span><kbd>&crarr;</kbd> run</span>
+      <span id="palette-hint">sections, purple mode, sound, report</span>
+    </div>
+  </div>
+</div>
+
+<div class="keys" id="keys" hidden>
+  <div class="palette__scrim" data-close></div>
+  <div class="keys__box" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts">
+    <div class="keys__head">
+      <span class="micro">KEYBOARD</span>
+      <button type="button" class="keys__x" data-close aria-label="Close">ESC</button>
+    </div>
+    <ul class="keys__list">
+      <li><kbd>Ctrl</kbd><kbd>K</kbd><span>Command palette</span></li>
+      <li><kbd>J</kbd><span>Next section</span></li>
+      <li><kbd>K</kbd><span>Previous section</span></li>
+      <li><kbd>P</kbd><span>Purple team mode</span></li>
+      <li><kbd>M</kbd><span>Sound on / off</span></li>
+      <li><kbd>R</kbd><span>Reset the campaign</span></li>
+      <li><kbd>G</kbd><span>Generate the report</span></li>
+      <li><kbd>?</kbd><span>This panel</span></li>
+    </ul>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 </body>
 </html>
