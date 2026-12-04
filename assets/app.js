@@ -1746,6 +1746,8 @@
   if (!btn) return;
 
   var note = document.getElementById('gen-note');
+
+  var fmtEl = document.getElementById('gen-format');
   var hashEl = document.getElementById('gen-hash');
   var srcEl = document.getElementById('gen-source');
   var sheetStamp = document.getElementById('sheet-stamp');
@@ -1876,18 +1878,23 @@
 
     p.text(M, p.y, 11, 'F2', '1.  Executive summary');
     p.y += 16;
-    var ran = (st.reached || []).length;
+    var ran = st.ran || 0;
+    var det = st.detections || 0;
+    var records = (st.records || 0).toLocaleString('en-US');
     var summary;
     if (!ran) {
       summary = 'The campaign was not run in this session, so this report records the pre-engagement posture rather than an intrusion narrative. '
         + 'Three vulnerability classes are open in a simulated retail portal: SQL injection in the login form, stored cross-site scripting in product feedback, '
-        + 'and an object-reference flaw in order retrieval. Behind the portal, four hosts sit on one flat network segment with no detection coverage exercised. '
-        + 'Nothing here was tested against production; the register below is the baseline the lab is designed to demonstrate.';
+        + 'and an object-reference flaw in order retrieval. Behind the portal, four hosts sit on one flat network segment, none of them tested in this session. '
+        + 'Nothing here was run against production; the register below is the baseline the lab is designed to demonstrate.';
     } else {
-      summary = 'This engagement exercised three vulnerability classes against a simulated retail portal and chained them into a four-host intrusion. '
-        + 'The intrusion began with a SQL injection in the login form, reused a non-expiring service token to reach the internal admin API, '
-        + 'collected 2,140 finance documents from a file share, and ended with cached domain credentials on the domain controller. '
-        + 'Of the ' + ran + ' stage' + (ran === 1 ? '' : 's') + ' reached, ' + (st.detections || 0) + ' produced a usable detection and ' + isolated + ' '
+      summary = 'This engagement exercised three vulnerability classes against a simulated retail portal. '
+        + 'The visitor drove ' + ran + ' of 4 stages' + (ran === 4 ? ', from the login form through to the domain controller' : ' before the run ended') + '. ';
+      if (ran >= 1) summary += 'It began with a SQL injection in the login form. ';
+      if (ran >= 2) summary += 'A non-expiring service token carried it to the internal admin API. ';
+      if (ran >= 3) summary += 'It then read ' + records + ' records from a file share. ';
+      if (ran >= 4) summary += 'It ended with cached domain credentials on the domain controller. ';
+      summary += 'Of the ' + ran + ' stage' + (ran === 1 ? '' : 's') + ' reached, ' + det + ' produced a usable detection and ' + isolated + ' '
         + (isolated === 1 ? 'host was' : 'hosts were') + ' isolated by the defending team. '
         + (st.blocked ? 'The chain was contained before it reached the crown jewels.' : 'No containment action stopped the chain.');
     }
@@ -2184,6 +2191,7 @@
         note.textContent = L('Generated ' + doc.pages.length + ' pages · ' + Math.round(bytes.length / 1024) + ' KB · hash ' + (hex ? hex.slice(0, 16) : 'n/a') + '…',
           'اتولّد ' + doc.pages.length + ' صفحات · ' + Math.round(bytes.length / 1024) + ' كيلو · بصمة ' + (hex ? hex.slice(0, 16) : 'n/a') + '…');
       }
+      if (fmtEl) fmtEl.textContent = 'PDF 1.4 · ' + doc.pages.length + ' pages · letter';
       if (hashEl) hashEl.textContent = hex ? ('SHA-256 · ' + hex.slice(0, 12) + '…') : 'SHA-256 unavailable';
       if (srcEl) srcEl.textContent = data.st.done || data.st.blocked ? L('campaign + lab state', 'الـ campaign والمختبر') : L('lab state only', 'المختبر فقط');
       if (sheetStamp) { sheetStamp.textContent = 'SIGNED · ' + data.ref; sheetStamp.classList.add('is-signed'); }
