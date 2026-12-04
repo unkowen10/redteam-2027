@@ -39,7 +39,9 @@
   .hero__scroll{display:none}
   .life{height:640vh}
   .life__grid{grid-template-columns:1fr;gap:20px}
-  .life__right{display:none}
+  .life__right{display:grid;place-items:center;order:-1;margin-bottom:4px}
+  .life__right .orbit{width:min(300px,66vw)}
+  .life__legend{display:none}
   .life__body{min-height:0}
   .life__desc{min-height:0}
   .life__spec div{grid-template-columns:96px 1fr}
@@ -121,7 +123,9 @@
   .hero__floor{opacity:.28}
   .life{height:auto}
   .life__sticky{position:static;height:auto;padding-block:80px}
-  .life__right{display:none}
+  .life__right{display:grid;place-items:center;order:-1;margin-bottom:6px}
+  .life__right .orbit{width:min(240px,62vw)}
+  .life__legend{display:none}
 }
 
 /* ============ PRINT ============ */

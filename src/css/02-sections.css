@@ -86,7 +86,7 @@
 .orbit__tick{position:absolute;inset:0;pointer-events:none}
 .orbit__tick::before{content:"";position:absolute;top:2px;inset-inline-start:calc(50% - .5px);width:1px;height:8px;background:rgba(255,255,255,.22);transform-origin:50% calc(50% + 0px)}
 .orbit__tick{transform:rotate(var(--a))}
-.orbit__marker{position:absolute;inset:0;transform:rotate(0deg);transition:transform .6s var(--e-out);pointer-events:none}
+.orbit__marker{position:absolute;inset:0;transform:rotate(var(--rot,0deg));transition:transform .6s var(--e-out);pointer-events:none}
 .orbit__marker::after{
   content:"";position:absolute;top:-5px;inset-inline-start:calc(50% - 5px);width:10px;height:10px;border-radius:50%;
   background:var(--accent);box-shadow:0 0 18px 3px color-mix(in oklab,var(--accent) 70%,transparent);

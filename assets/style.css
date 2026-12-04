@@ -398,7 +398,7 @@ code,pre{font-family:var(--font-mono)}
 .orbit__tick{position:absolute;inset:0;pointer-events:none}
 .orbit__tick::before{content:"";position:absolute;top:2px;inset-inline-start:calc(50% - .5px);width:1px;height:8px;background:rgba(255,255,255,.22);transform-origin:50% calc(50% + 0px)}
 .orbit__tick{transform:rotate(var(--a))}
-.orbit__marker{position:absolute;inset:0;transform:rotate(0deg);transition:transform .6s var(--e-out);pointer-events:none}
+.orbit__marker{position:absolute;inset:0;transform:rotate(var(--rot,0deg));transition:transform .6s var(--e-out);pointer-events:none}
 .orbit__marker::after{
   content:"";position:absolute;top:-5px;inset-inline-start:calc(50% - 5px);width:10px;height:10px;border-radius:50%;
   background:var(--accent);box-shadow:0 0 18px 3px color-mix(in oklab,var(--accent) 70%,transparent);
@@ -791,7 +791,9 @@ code,pre{font-family:var(--font-mono)}
   .hero__scroll{display:none}
   .life{height:640vh}
   .life__grid{grid-template-columns:1fr;gap:20px}
-  .life__right{display:none}
+  .life__right{display:grid;place-items:center;order:-1;margin-bottom:4px}
+  .life__right .orbit{width:min(300px,66vw)}
+  .life__legend{display:none}
   .life__body{min-height:0}
   .life__desc{min-height:0}
   .life__spec div{grid-template-columns:96px 1fr}
@@ -873,7 +875,9 @@ code,pre{font-family:var(--font-mono)}
   .hero__floor{opacity:.28}
   .life{height:auto}
   .life__sticky{position:static;height:auto;padding-block:80px}
-  .life__right{display:none}
+  .life__right{display:grid;place-items:center;order:-1;margin-bottom:6px}
+  .life__right .orbit{width:min(240px,62vw)}
+  .life__legend{display:none}
 }
 
 /* ============ PRINT ============ */
