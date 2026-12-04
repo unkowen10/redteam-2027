@@ -1876,11 +1876,21 @@
 
     p.text(M, p.y, 11, 'F2', '1.  Executive summary');
     p.y += 16;
-    var summary = 'This engagement exercised three vulnerability classes against a simulated retail portal and chained them into a four-host intrusion. '
-      + 'The intrusion began with a SQL injection in the login form, reused a non-expiring service token to reach the internal admin API, '
-      + 'collected 2,140 finance documents from a file share, and ended with cached domain credentials on the domain controller. '
-      + 'Of the four stages, ' + (st.detections || 0) + ' produced a usable detection and ' + isolated + ' ' + (isolated === 1 ? 'host was' : 'hosts were') + ' isolated by the defending team. '
-      + (st.blocked ? 'The chain was contained before it reached the crown jewels.' : 'No containment action stopped the chain.');
+    var ran = (st.reached || []).length;
+    var summary;
+    if (!ran) {
+      summary = 'The campaign was not run in this session, so this report records the pre-engagement posture rather than an intrusion narrative. '
+        + 'Three vulnerability classes are open in a simulated retail portal: SQL injection in the login form, stored cross-site scripting in product feedback, '
+        + 'and an object-reference flaw in order retrieval. Behind the portal, four hosts sit on one flat network segment with no detection coverage exercised. '
+        + 'Nothing here was tested against production; the register below is the baseline the lab is designed to demonstrate.';
+    } else {
+      summary = 'This engagement exercised three vulnerability classes against a simulated retail portal and chained them into a four-host intrusion. '
+        + 'The intrusion began with a SQL injection in the login form, reused a non-expiring service token to reach the internal admin API, '
+        + 'collected 2,140 finance documents from a file share, and ended with cached domain credentials on the domain controller. '
+        + 'Of the ' + ran + ' stage' + (ran === 1 ? '' : 's') + ' reached, ' + (st.detections || 0) + ' produced a usable detection and ' + isolated + ' '
+        + (isolated === 1 ? 'host was' : 'hosts were') + ' isolated by the defending team. '
+        + (st.blocked ? 'The chain was contained before it reached the crown jewels.' : 'No containment action stopped the chain.');
+    }
     wrap(summary, 96).forEach(function (line) {
       p.need(14);
       p.text(M, p.y, 10, 'F1', line);
@@ -1936,6 +1946,8 @@
       p.rule(M, p.y - 12, BODY_W, '0.90 0.90 0.91');
     });
 
+    /* ---- page 2 : rules of engagement, then the timeline ---- */
+    p.newPage();
     p.y += 6;
     p.text(M, p.y, 11, 'F2', '4.  Rules of engagement');
     p.y += 16;
@@ -1945,7 +1957,7 @@
       'Payload strings were abstracted on purpose: they demonstrate the class of defect without being reusable against a production system.',
       'Any real engagement stops the moment the agreed stop condition is met, and the client is told before the report is written.'
     ].forEach(function (line, i) {
-      p.need(26);
+      p.need(36);
       p.text(M, p.y, 8.5, 'F3', 'ROE-' + pad2(i + 1), ACCENT);
       wrap(line, 88).forEach(function (l) {
         p.text(M + 48, p.y, 9, 'F1', l);
@@ -1954,8 +1966,7 @@
       p.y += 5;
     });
 
-    /* ---- page 2 : evidence timeline ---- */
-    p.newPage();
+
     p.text(M, p.y, 11, 'F2', '5.  Evidence timeline');
     p.y += 8;
     p.text(M, p.y + 8, 8.5, 'F3', 'Reconstructed from the actions taken in the browser session. All times are relative to the first action.', MUTE);
