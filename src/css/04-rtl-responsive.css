@@ -8,6 +8,7 @@
 [dir="rtl"] .micro,[dir="rtl"] .sect__label,[dir="rtl"] code,[dir="rtl"] pre,[dir="rtl"] .chip,[dir="rtl"] .badge{letter-spacing:.1em}
 [dir="rtl"] .browser__url,[dir="rtl"] .module__foot code,[dir="rtl"] .app__table,[dir="rtl"] .console__log,[dir="rtl"] .module__result,[dir="rtl"] .harden__headers pre,[dir="rtl"] .harden__audit ul,[dir="rtl"] .app__hint,[dir="rtl"] .app__sqlerr,[dir="rtl"] .patch__log,[dir="rtl"] .browser__hardened{direction:ltr;text-align:left}
 [dir="rtl"] .app{font-family:var(--font-ar)}
+[dir="rtl"] .target__rows b,[dir="rtl"] .stat b,[dir="rtl"] .life__counter b{direction:ltr;unicode-bidi:isolate}
 [dir="rtl"] .app__name,[dir="rtl"] .app__title,[dir="rtl"] .order h4,[dir="rtl"] .comment b{font-family:var(--font-ar)}
 [dir="rtl"] .life__steps li.is-active{transform:translateX(-4px)}
 [dir="rtl"] .report__row>span:last-child{text-align:start}

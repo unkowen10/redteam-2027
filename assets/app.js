@@ -381,6 +381,7 @@
 
   /* ---------- ui helpers ---------- */
   function setView(v) {
+    if (deface && !deface.hidden) deface.hidden = true;
     $$('.app__tab').forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-view') === v); });
     $$('.app__view').forEach(function (s) { s.classList.toggle('is-active', s.getAttribute('data-view') === v); });
     if (urlPath) {
@@ -499,6 +500,7 @@
     if (v.patched) { blocked(kind); return; }
 
     state.busy = true;
+    if (deface && !deface.hidden) deface.hidden = true;
     scrollStage();
     var mod = $('.module[data-attack="' + kind + '"]');
     var btn = mod ? mod.querySelector('[data-run]') : null;
