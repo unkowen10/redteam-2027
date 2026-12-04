@@ -20,10 +20,11 @@
   --warn:#F6BF22;
   --danger:#E5484D;
 
-  --font-display:"Inter Tight","Helvetica Neue",Arial,sans-serif;
-  --font-body:"Inter",system-ui,sans-serif;
-  --font-mono:"JetBrains Mono",ui-monospace,monospace;
-  --font-ar:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
+  --font-display:"Alan Sans","KO Mission",system-ui,sans-serif;
+  --font-body:"Alan Sans",system-ui,sans-serif;
+  --font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --font-ar:"Najwa Arabic","Segoe UI",Tahoma,sans-serif;
+  --font-ar-display:"Tajarib","Mabroum","Najwa Arabic",serif;
 
   --t-micro:clamp(9px,.7vw,11px);
   --t-body:clamp(15px,1.05vw,17px);

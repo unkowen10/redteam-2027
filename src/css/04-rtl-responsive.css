@@ -1,6 +1,6 @@
 /* ============ RTL ============ */
 [dir="rtl"] body{font-family:var(--font-ar);line-height:1.75}
-[dir="rtl"] h1,[dir="rtl"] h2,[dir="rtl"] h3,[dir="rtl"] h4{font-family:var(--font-ar);letter-spacing:0;line-height:1.3}
+[dir="rtl"] h1,[dir="rtl"] h2,[dir="rtl"] h3,[dir="rtl"] h4{font-family:var(--font-ar-display);letter-spacing:0;line-height:1.32;font-weight:700}
 [dir="rtl"] .hero__title,[dir="rtl"] .foot__wordmark{font-family:var(--font-display);letter-spacing:-.05em;direction:ltr;line-height:.84}
 [dir="rtl"] .hero__title{justify-content:flex-start}
 [dir="rtl"] .sect__title{line-height:1.28}
@@ -9,7 +9,7 @@
 [dir="rtl"] .browser__url,[dir="rtl"] .module__foot code,[dir="rtl"] .app__table,[dir="rtl"] .console__log,[dir="rtl"] .module__result,[dir="rtl"] .harden__headers pre,[dir="rtl"] .harden__audit ul,[dir="rtl"] .app__hint,[dir="rtl"] .app__sqlerr,[dir="rtl"] .patch__log,[dir="rtl"] .browser__hardened{direction:ltr;text-align:left}
 [dir="rtl"] .app{font-family:var(--font-ar)}
 [dir="rtl"] .target__rows b,[dir="rtl"] .stat b,[dir="rtl"] .life__counter b{direction:ltr;unicode-bidi:isolate}
-[dir="rtl"] .app__name,[dir="rtl"] .app__title,[dir="rtl"] .order h4,[dir="rtl"] .comment b{font-family:var(--font-ar)}
+[dir="rtl"] .app__name,[dir="rtl"] .app__title,[dir="rtl"] .order h4,[dir="rtl"] .comment b{font-family:var(--font-ar-display);font-weight:700}
 [dir="rtl"] .life__steps li.is-active{transform:translateX(-4px)}
 [dir="rtl"] .report__row>span:last-child{text-align:start}
 [dir="rtl"] .hero__slash{transform:skewX(14deg)}

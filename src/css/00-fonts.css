@@ -1,0 +1,28 @@
+/* ============ SELF-HOSTED TYPE (owner's library) ============ */
+@font-face{
+  font-family:"Alan Sans";
+  src:url("fonts/alan-sans.woff2") format("woff2-variations"),
+      url("fonts/alan-sans.woff2") format("woff2");
+  font-weight:300 900; font-style:normal; font-display:swap;
+}
+@font-face{
+  font-family:"Tajarib";
+  src:url("fonts/tajarib.woff2") format("woff2");
+  font-weight:700 900; font-style:normal; font-display:swap;
+}
+@font-face{
+  font-family:"Najwa Arabic";
+  src:url("fonts/najwa.woff2") format("woff2");
+  font-weight:400 700; font-style:normal; font-display:swap;
+}
+@font-face{
+  font-family:"Mabroum";
+  src:url("fonts/mabroum.woff2") format("woff2-variations"),
+      url("fonts/mabroum.woff2") format("woff2");
+  font-weight:100 800; font-style:normal; font-display:swap;
+}
+@font-face{
+  font-family:"KO Mission";
+  src:url("fonts/komission.woff2") format("woff2");
+  font-weight:800 900; font-style:normal; font-display:swap;
+}
