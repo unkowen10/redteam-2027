@@ -762,7 +762,7 @@ code,pre{font-family:var(--font-mono)}
 [dir="rtl"] .app{font-family:var(--font-ar)}
 [dir="rtl"] .stat b,[dir="rtl"] .life__counter b{direction:ltr;unicode-bidi:isolate}
 [dir="rtl"] .target__rows li{gap:18px}
-[dir="rtl"] .target__rows b{font-family:var(--font-ar);letter-spacing:0;unicode-bidi:isolate;white-space:nowrap;text-align:end}
+[dir="rtl"] .target__rows b{font-family:var(--font-ar);letter-spacing:0;direction:ltr;unicode-bidi:plaintext;white-space:nowrap;min-width:max-content;flex:0 0 auto;text-align:start}
 [dir="rtl"] .app__name,[dir="rtl"] .app__title,[dir="rtl"] .order h4,[dir="rtl"] .comment b{font-family:var(--font-ar-display);font-weight:700}
 [dir="rtl"] .life__steps li.is-active{transform:translateX(-4px)}
 [dir="rtl"] .report__row>span:last-child{text-align:start}
