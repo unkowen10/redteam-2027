@@ -670,7 +670,7 @@
             </p>
             <div class="module__foot">
               <code>POST /login</code>
-              <button type="button" class="btn btn--attack" data-run="sqli">Run attack</button>
+              <button type="button" class="btn btn--attack" data-run="sqli" data-ar="شغّل الهجوم">Run attack</button>
             </div>
             <div class="module__result" id="res-sqli" hidden></div>
           </div>
@@ -686,7 +686,7 @@
             </p>
             <div class="module__foot">
               <code>POST /feedback</code>
-              <button type="button" class="btn btn--attack" data-run="xss">Run attack</button>
+              <button type="button" class="btn btn--attack" data-run="xss" data-ar="شغّل الهجوم">Run attack</button>
             </div>
             <div class="module__result" id="res-xss" hidden></div>
           </div>
@@ -702,7 +702,7 @@
             </p>
             <div class="module__foot">
               <code>GET /orders/1042</code>
-              <button type="button" class="btn btn--attack" data-run="idor">Run attack</button>
+              <button type="button" class="btn btn--attack" data-run="idor" data-ar="شغّل الهجوم">Run attack</button>
             </div>
             <div class="module__result" id="res-idor" hidden></div>
           </div>
@@ -711,7 +711,7 @@
 
           <div class="console__foot">
             <span>findings <b id="finding-count">0</b> / 3</span>
-            <button type="button" class="linkbtn" id="reset-lab">reset session</button>
+            <button type="button" class="linkbtn" id="reset-lab" data-ar="تصفير الجلسة">reset session</button>
           </div>
         </div>
 
@@ -739,7 +739,7 @@
               <div><dt>Fix</dt><dd>Bind email and password as parameters. The driver sends them as values; the SQL text never changes shape.</dd></div>
               <div><dt>Verify</dt><dd>Replay the same input: zero rows returned, attempt logged, no session issued.</dd></div>
             </dl>
-            <button type="button" class="btn btn--fix" data-fix="sqli">Deploy patch</button>
+            <button type="button" class="btn btn--fix" data-fix="sqli" data-ar="طبّق الإصلاح">Deploy patch</button>
             <p class="patch__log" data-patchlog>Not applied. The login endpoint is still open.</p>
           </div>
 
@@ -755,7 +755,7 @@
               <div><dt>Fix</dt><dd>Encode on output, allow only plain text in comments, and ship a CSP that refuses inline script.</dd></div>
               <div><dt>Verify</dt><dd>The same comment renders as visible characters, the CSP blocks execution, and the browser reports a violation.</dd></div>
             </dl>
-            <button type="button" class="btn btn--fix" data-fix="xss">Deploy patch</button>
+            <button type="button" class="btn btn--fix" data-fix="xss" data-ar="طبّق الإصلاح">Deploy patch</button>
             <p class="patch__log" data-patchlog>Not applied. Comments still render as markup.</p>
           </div>
 
@@ -771,7 +771,7 @@
               <div><dt>Fix</dt><dd>Resolve ownership on the server for each id and return 404 rather than 403, so ids cannot be enumerated.</dd></div>
               <div><dt>Verify</dt><dd>Request 1044 again from this session: not found, and the attempt appears in the audit log.</dd></div>
             </dl>
-            <button type="button" class="btn btn--fix" data-fix="idor">Deploy patch</button>
+            <button type="button" class="btn btn--fix" data-fix="idor" data-ar="طبّق الإصلاح">Deploy patch</button>
             <p class="patch__log" data-patchlog>Not applied. Any order id still resolves.</p>
           </div>
 
@@ -804,7 +804,7 @@ referrer-policy: same-origin</pre>
                 <li class="audit--idle">no events · target unpatched</li>
               </ul>
             </div>
-            <button type="button" class="btn btn--verify" id="verify-all" disabled>Re-run all three attacks</button>
+            <button type="button" class="btn btn--verify" id="verify-all" data-ar="أعد تشغيل الهجمات الثلاثة" disabled>Re-run all three attacks</button>
             <p class="harden__note" id="harden-note" data-ar="الإصلاح مش بيحصل لوحده. الموقع بيفضل مكسور لحد ما تدوس Deploy patch، وكل patch بيرجّع جزء من السلامة.">
               Nothing heals on its own. The site stays broken until a patch is deployed, and each patch returns part of the integrity it lost.
             </p>
