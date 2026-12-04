@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RED TEAM OPERATIONS — A 2027 security thesis by Youssef Mostafa</title>
+<meta name="description" content="An interactive graduation project on red teaming: the engagement lifecycle, MITRE ATT&CK, a contained exploit lab with three live vulnerabilities, and a blue team that patches the target in front of you.">
+<meta name="theme-color" content="#07070A">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RED TEAM OPERATIONS — 2027">
+<meta property="og:description" content="A red team thesis you can play: three live exploits against a mock retail portal, then a blue team that fixes it only when you press the patch button.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="grain" aria-hidden="true"></div>
+<canvas class="bg-canvas" id="bg-canvas" aria-hidden="true"></canvas>
+<div class="pointer-glow" id="pointer-glow" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a class="brand" href="#top" aria-label="Youssef Mostafa — back to top">
+      <span class="brand__mark" aria-hidden="true">YM</span>
+      <span class="brand__text">
+        <b>YOUSSEF MOSTAFA</b>
+        <small>SECURITY THESIS / 2027</small>
+      </span>
+    </a>
+
+    <nav class="nav__links" aria-label="Sections">
+      <a href="#doctrine"><i>01</i>Doctrine</a>
+      <a href="#lifecycle"><i>02</i>Lifecycle</a>
+      <a href="#recon"><i>03</i>Recon</a>
+      <a href="#killchain"><i>04</i>Kill chain</a>
+      <a href="#ops"><i>05</i>Lab</a>
+      <a href="#blue"><i>06</i>Blue team</a>
+      <a href="#report"><i>07</i>Report</a>
+    </nav>
+
+    <div class="nav__right">
+      <div class="lang" role="group" aria-label="Language / اللغة">
+        <button type="button" class="lang__btn is-active" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" class="lang__btn" data-lang="ar" aria-pressed="false">AR</button>
+      </div>
+      <a class="btn btn--ghost btn--sm nav__cta" href="#ops">Open the lab</a>
+      <button class="nav__burger" id="nav-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-drawer">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav__drawer" id="nav-drawer" hidden>
+    <a href="#doctrine">01 / Doctrine</a>
+    <a href="#lifecycle">02 / Lifecycle</a>
+    <a href="#recon">03 / Recon</a>
+    <a href="#killchain">04 / Kill chain</a>
+    <a href="#ops">05 / Lab</a>
+    <a href="#blue">06 / Blue team</a>
+    <a href="#report">07 / Report</a>
+    <a href="#ethics">08 / Ethics</a>
+  </div>
+  <div class="nav__progress"><span id="progress-bar"></span></div>
+</header>
+
+<aside class="rail" aria-hidden="true">
+  <div class="rail__track"><span id="rail-fill"></span></div>
+  <ol class="rail__list">
+    <li data-rail="top"><span>00</span></li>
+    <li data-rail="doctrine"><span>01</span></li>
+    <li data-rail="lifecycle"><span>02</span></li>
+    <li data-rail="recon"><span>03</span></li>
+    <li data-rail="killchain"><span>04</span></li>
+    <li data-rail="tooling"><span>05</span></li>
+    <li data-rail="ops"><span>06</span></li>
+    <li data-rail="blue"><span>07</span></li>
+    <li data-rail="report"><span>08</span></li>
+    <li data-rail="ethics"><span>09</span></li>
+  </ol>
+</aside>
+
+<main id="main">
+
+<section class="hero" id="hero">
+  <div class="hero__grid" aria-hidden="true">
+    <div class="hero__floor"></div>
+    <div class="hero__glow"></div>
+  </div>
+
+  <div class="wrap hero__wrap">
+    <div class="hero__copy">
+      <div class="microband" data-reveal>
+        <span>GRADUATION PROJECT</span>
+        <span class="microband__sep"></span>
+        <span>CLASS OF 2027</span>
+        <span class="microband__sep"></span>
+        <span>OFFENSIVE SECURITY</span>
+      </div>
+
+      <h1 class="hero__title" data-reveal>
+        <span class="hero__line hero__line--a">RED</span>
+        <span class="hero__line hero__line--b"><span class="outline">TEAM</span><span class="hero__slash" aria-hidden="true"></span></span>
+      </h1>
+
+      <p class="hero__kicker" data-reveal>AN ADVERSARY SIMULATION, PLAYED TO THE END</p>
+
+      <p class="hero__lead" data-reveal data-ar="معظم عروض الأمن السيبراني بتوصف الهجوم. العرض ده بينفّذه. تلات ثغرات حقيقية، هدف واحد معزول، وفريق Blue Team مش بيكسب غير لما انت تدوس على زرار الإصلاح.">
+        Most security decks describe an attack. This one runs it. Three real vulnerability classes, one contained target, and a defender who can only win if you let them patch.
+      </p>
+
+      <div class="hero__cta" data-reveal>
+        <a class="btn btn--primary" href="#ops">
+          <span>Enter the lab</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn btn--ghost" href="#doctrine">Read the doctrine</a>
+        <span class="hero__hint">No sign-in. No install. Everything runs inside this page.</span>
+      </div>
+
+      <div class="hero__author" data-reveal>
+        <div class="hero__author-name">
+          <b>YOUSSEF MOSTAFA</b>
+          <span class="hero__author-ar" dir="rtl" lang="ar">يوسف مصطفى</span>
+        </div>
+        <div class="hero__author-meta">
+          <span>Cybersecurity Engineering</span>
+          <span>Faculty of Computers &amp; Information</span>
+          <span>Cairo · 2027</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__stage" data-reveal aria-hidden="true">
+      <div class="target" id="target-card">
+        <div class="target__ring"></div>
+        <div class="target__inner">
+          <div class="target__head">
+            <span class="micro">TARGET</span>
+            <span class="chip chip--live"><i></i>REACHABLE</span>
+          </div>
+          <p class="target__host"><span class="lock"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="4.5" y="10" width="15" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>portal.nilecart.test</p>
+          <ul class="target__rows">
+            <li><span>Surface</span><b>14 endpoints</b></li>
+            <li><span>Findings</span><b class="is-danger">3 open</b></li>
+            <li><span>Patch state</span><b id="target-patch">none applied</b></li>
+          </ul>
+          <div class="target__bar"><span id="target-bar"></span></div>
+          <p class="target__foot">Live instance · sandboxed · no network calls</p>
+        </div>
+        <span class="float-chip float-chip--1">SQLi</span>
+        <span class="float-chip float-chip--2">Stored XSS</span>
+        <span class="float-chip float-chip--3">IDOR</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero__stats">
+    <div class="wrap hero__stats-inner">
+      <div class="stat"><b>08</b><span>engagement phases</span></div>
+      <div class="stat"><b>15</b><span>ATT&amp;CK tactics</span></div>
+      <div class="stat"><b>03</b><span>live exploits</span></div>
+      <div class="stat"><b>01</b><span>defender who can win</span></div>
+      <div class="hero__scroll">
+        <span>SCROLL</span>
+        <i></i>
+      </div>
+    </div>
+  </div>
+</section>

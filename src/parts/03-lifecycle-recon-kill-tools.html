@@ -1,0 +1,230 @@
+
+<section class="sect sect--life" id="lifecycle">
+  <div class="life" id="life">
+    <div class="life__sticky">
+      <div class="wrap life__grid">
+        <div class="life__left">
+          <div class="sect__label"><span>02</span> ENGAGEMENT LIFECYCLE</div>
+
+          <div class="life__counter">
+            <b id="life-num">01</b><span class="life__total">/ 08</span>
+          </div>
+
+          <div class="life__body">
+            <h3 class="life__title" id="life-title">Scoping</h3>
+            <p class="life__desc" id="life-desc">Define what is in, what is out, and who has the authority to stop the operation. A red team without a scope is a crime with extra steps.</p>
+            <dl class="life__spec">
+              <div><dt id="life-k1">Input</dt><dd id="life-v1">Business objective, asset inventory</dd></div>
+              <div><dt id="life-k2">Artifact</dt><dd id="life-v2">Scope document, named signatory</dd></div>
+              <div><dt id="life-k3">Exit criteria</dt><dd id="life-v3">Scope signed by both sides</dd></div>
+            </dl>
+            <p class="life__note" id="life-note">Blue team note: the SOC is told the window, never the techniques.</p>
+          </div>
+
+          <ol class="life__steps" id="life-steps">
+            <li class="is-active"><i></i><span>Scoping</span></li>
+            <li><i></i><span>Rules of Engagement</span></li>
+            <li><i></i><span>Threat Modeling</span></li>
+            <li><i></i><span>Recon &amp; OSINT</span></li>
+            <li><i></i><span>Initial Access</span></li>
+            <li><i></i><span>Privilege Escalation</span></li>
+            <li><i></i><span>Lateral Movement</span></li>
+            <li><i></i><span>Actions on Objective</span></li>
+          </ol>
+        </div>
+
+        <div class="life__right" aria-hidden="true">
+          <div class="orbit" id="orbit">
+            <div class="orbit__ring orbit__ring--1"></div>
+            <div class="orbit__ring orbit__ring--2"></div>
+            <div class="orbit__ring orbit__ring--3"></div>
+            <div class="orbit__core">
+              <span class="micro">PHASE</span>
+              <b id="orbit-num">01</b>
+              <span class="orbit__name" id="orbit-name">SCOPING</span>
+            </div>
+            <span class="orbit__tick" style="--a:0deg"></span>
+            <span class="orbit__tick" style="--a:45deg"></span>
+            <span class="orbit__tick" style="--a:90deg"></span>
+            <span class="orbit__tick" style="--a:135deg"></span>
+            <span class="orbit__tick" style="--a:180deg"></span>
+            <span class="orbit__tick" style="--a:225deg"></span>
+            <span class="orbit__tick" style="--a:270deg"></span>
+            <span class="orbit__tick" style="--a:315deg"></span>
+            <span class="orbit__marker" id="orbit-marker"></span>
+          </div>
+          <div class="life__legend">
+            <span>WEEK <b id="life-week">01</b></span>
+            <span id="life-window">Window: agreed</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sect sect--recon" id="recon">
+  <div class="wrap">
+    <header class="sect__head">
+      <div class="sect__label"><span>03</span> RECON &amp; OSINT</div>
+      <h2 class="sect__title" data-reveal data-ar="سطح الهجوم هو الهيكل الإداري، متصور في العلن.">The attack surface is the org chart, mirrored in public.</h2>
+      <p class="sect__lead" data-reveal data-ar="قبل أي exploit، في مرحلة بتجمع فيها المعلومات. أغلبها مش مسروق، ده منشور: شهادات TLS، إعلانات وظائف، مستودعات كود، وحسابات على LinkedIn.">
+        Before any exploit there is a collection phase. Most of what it gathers was never stolen. It was published: certificates, job ads, code repositories, and the right LinkedIn account.
+      </p>
+    </header>
+
+    <div class="recon">
+      <div class="recon__radar" data-reveal>
+        <canvas id="radar" aria-hidden="true"></canvas>
+        <div class="recon__blips" aria-hidden="true">
+          <span class="blip" style="--x:26%;--y:34%">vpn.</span>
+          <span class="blip" style="--x:66%;--y:22%">mail.</span>
+          <span class="blip" style="--x:44%;--y:62%">dev.</span>
+          <span class="blip" style="--x:74%;--y:58%">api.</span>
+          <span class="blip" style="--x:32%;--y:76%">supplier</span>
+          <span class="blip blip--hot" style="--x:58%;--y:44%">breach</span>
+        </div>
+        <div class="recon__sweep" id="recon-sweep"></div>
+        <div class="recon__hud">
+          <span class="micro">PASSIVE ONLY</span>
+          <span class="micro" id="recon-count">0 / 6 sources</span>
+        </div>
+      </div>
+
+      <ol class="recon__list" data-reveal>
+        <li>
+          <span class="recon__idx">01</span>
+          <div><h4>DNS and certificate transparency</h4><p data-ar="سجلات الشهادات بتكشف سيرفرات فرعية الشركة نسيتها: staging، dev، vpn، ولوحات إدارة قديمة.">Certificate logs reveal subdomains the company forgot: staging, dev, vpn, and old admin panels.</p></div>
+        </li>
+        <li>
+          <span class="recon__idx">02</span>
+          <div><h4>Job advertisements</h4><p data-ar="إعلان وظيفة بيقول الـ stack بالكامل: نسخة الـ CRM، مزود السحابة، وحتى الأدوات اللي بيستخدموها في المراقبة.">A hiring post names the whole stack: the CRM version, the cloud provider, even the monitoring vendor.</p></div>
+        </li>
+        <li>
+          <span class="recon__idx">03</span>
+          <div><h4>Code and repositories</h4><p data-ar="مفاتيح اتسابت في commit قديم، أو مستودع داخلي اتحول public بالغلط. ده مش اختراق، ده باب مفتوح.">Keys left in an old commit, or an internal repo flipped public by mistake. Not a breach, an open door.</p></div>
+        </li>
+        <li>
+          <span class="recon__idx">04</span>
+          <div><h4>People and process</h4><p data-ar="الهيكل الإداري، اللي بيوافق على الفواتير، مين مسافر الأسبوع الجاي. الهندسة الاجتماعية بتبدأ من هنا.">The reporting line, who approves invoices, who is travelling next week. Social engineering starts here.</p></div>
+        </li>
+        <li>
+          <span class="recon__idx">05</span>
+          <div><h4>Breach corpora</h4><p data-ar="كلمات سر قديمة اتسربت من مواقع تانية، وبتتجرّب على البريد المؤسسي. السبب الأول لنجاح الـ Initial Access.">Old passwords leaked elsewhere, replayed against corporate mail. The first cause of successful initial access.</p></div>
+        </li>
+        <li>
+          <span class="recon__idx">06</span>
+          <div><h4>Suppliers and integrations</h4><p data-ar="أضعف طرف في السلسلة مش دايماً الشركة نفسها. بوابة مورد بتدخل على نفس قاعدة البيانات.">The weakest party in the chain is often not the company. A supplier portal authenticates into the same database.</p></div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="sect sect--kill" id="killchain">
+  <div class="wrap">
+    <header class="sect__head">
+      <div class="sect__label"><span>04</span> KILL CHAIN</div>
+      <h2 class="sect__title" data-reveal data-ar="الحملة بتتقاس بنفس اللغة اللي بيقيس بيها الدفاع نفسه.">An operation is described in the language the defence already speaks.</h2>
+      <p class="sect__lead" data-reveal data-ar="مصفوفة MITRE ATT&amp;CK هي الخريطة المشتركة: التكتيك هو الهدف، والتقنية هي الطريقة. الفريقين بيستخدموا نفس الأسماء، فالتقرير بيتحول مباشرة لقواعد كشف.">
+        The MITRE ATT&amp;CK matrix is the shared map: a tactic is the goal, a technique is the method. Both teams use the same names, so a report becomes detection content without translation.
+      </p>
+    </header>
+
+    <div class="kill" data-reveal>
+      <div class="kill__grid" id="kill-grid">
+        <article class="tac" data-tac="TA0043"><span class="tac__id">TA0043</span><h4>Reconnaissance</h4><p>Gathering what plans need.</p></article>
+        <article class="tac" data-tac="TA0042"><span class="tac__id">TA0042</span><h4>Resource Development</h4><p>Building the infrastructure to operate from.</p></article>
+        <article class="tac tac--hit" data-tac="TA0001"><span class="tac__id">TA0001</span><h4>Initial Access</h4><p>Getting into the network.</p></article>
+        <article class="tac" data-tac="TA0002"><span class="tac__id">TA0002</span><h4>Execution</h4><p>Running code or instructions on a system.</p></article>
+        <article class="tac" data-tac="TA0003"><span class="tac__id">TA0003</span><h4>Persistence</h4><p>Keeping the foothold after a reboot.</p></article>
+        <article class="tac tac--hit" data-tac="TA0004"><span class="tac__id">TA0004</span><h4>Privilege Escalation</h4><p>Gaining higher-level permissions.</p></article>
+        <article class="tac" data-tac="TA0005"><span class="tac__id">TA0005</span><h4>Stealth</h4><p>Hiding actions inside normal behaviour.</p></article>
+        <article class="tac" data-tac="TA0112"><span class="tac__id">TA0112</span><h4>Defense Impairment</h4><p>Breaking the tools defenders trust.</p></article>
+        <article class="tac tac--hit" data-tac="TA0006"><span class="tac__id">TA0006</span><h4>Credential Access</h4><p>Stealing account names and secrets.</p></article>
+        <article class="tac" data-tac="TA0007"><span class="tac__id">TA0007</span><h4>Discovery</h4><p>Mapping the environment.</p></article>
+        <article class="tac tac--hit" data-tac="TA0008"><span class="tac__id">TA0008</span><h4>Lateral Movement</h4><p>Moving through the environment.</p></article>
+        <article class="tac" data-tac="TA0009"><span class="tac__id">TA0009</span><h4>Collection</h4><p>Gathering what the objective needs.</p></article>
+        <article class="tac" data-tac="TA0011"><span class="tac__id">TA0011</span><h4>Command and Control</h4><p>Talking to compromised systems.</p></article>
+        <article class="tac tac--hit" data-tac="TA0010"><span class="tac__id">TA0010</span><h4>Exfiltration</h4><p>Stealing the data.</p></article>
+        <article class="tac" data-tac="TA0040"><span class="tac__id">TA0040</span><h4>Impact</h4><p>Manipulating or destroying systems.</p></article>
+      </div>
+      <div class="kill__side">
+        <div class="kill__stat">
+          <b>15</b>
+          <span>enterprise tactics in the current matrix</span>
+        </div>
+        <p class="kill__note" data-ar="النسخة الحالية من مصفوفة Enterprise فيها Stealth (TA0005) و Defense Impairment (TA0112) كتكتيكين منفصلين، بعد ما كان Defense Evasion تكتيك واحد. ده مثال إن الخريطة نفسها بتتحدث كل سنة.">
+          The current enterprise matrix lists Stealth (TA0005) and Defense Impairment (TA0112) as separate tactics, where Defense Evasion used to be one. The map itself is revised every year.
+        </p>
+        <p class="kill__src">Source: <a href="https://attack.mitre.org/tactics/enterprise/" target="_blank" rel="noopener">attack.mitre.org/tactics/enterprise</a>, read December 2026. Highlighted tactics are the ones this project walks through.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sect sect--tooling" id="tooling">
+  <div class="wrap">
+    <header class="sect__head">
+      <div class="sect__label"><span>05</span> TOOLING FAMILIES</div>
+      <h2 class="sect__title" data-reveal data-ar="الأدوات مش هي المهارة. المهارة إنك تعرف الأداة بتثبت إيه.">The tools are not the skill. Knowing what each one proves is.</h2>
+      <p class="sect__lead" data-reveal data-ar="أربع عائلات بتظهر في كل عملية تقريباً. الشرح هنا عن دورها و إيه اللي بيكشفها، مش عن طريقة تشغيلها.">
+        Four families show up in almost every operation. What follows is their role and what catches them, not how to run them.
+      </p>
+    </header>
+
+    <div class="tools">
+      <article class="tool" data-reveal>
+        <div class="tool__top"><span class="micro">FAMILY 01</span><span class="tool__tag">command &amp; control</span></div>
+        <h3>C2 frameworks</h3>
+        <p data-ar="سيرفر بيبعت أوامر للأجهزة المخترقة ويرجّع النتائج. الهدف منه إن الاتصال يبان زي ترافيك عادي، عشان مايتقفلش بسرعة.">
+          A server that tasks compromised hosts and collects results. Its job is to make that channel look like ordinary traffic so it is not blocked on day one.
+        </p>
+        <dl class="tool__spec">
+          <div><dt>Proves</dt><dd>Whether egress filtering and TLS inspection actually work</dd></div>
+          <div><dt>Caught by</dt><dd>Beacon timing analysis, JA3 fingerprints, proxy logs</dd></div>
+        </dl>
+      </article>
+
+      <article class="tool" data-reveal>
+        <div class="tool__top"><span class="micro">FAMILY 02</span><span class="tool__tag">identity paths</span></div>
+        <h3>AD attack paths</h3>
+        <p data-ar="في Active Directory، الصلاحية مش بس مين Admin. هي سلسلة أذونات صغيرة بتوصل من يوزر عادي لـ Domain Admin. الأدوات بترسم السلسلة دي كخريطة.">
+          In Active Directory, privilege is rarely a single admin flag. It is a chain of small permissions that reaches Domain Admin. Graph tools draw that chain as a map.
+        </p>
+        <dl class="tool__spec">
+          <div><dt>Proves</dt><dd>Whether tiering and delegation boundaries hold</dd></div>
+          <div><dt>Caught by</dt><dd>Directory service auditing, anomalous LDAP queries</dd></div>
+        </dl>
+      </article>
+
+      <article class="tool" data-reveal>
+        <div class="tool__top"><span class="micro">FAMILY 03</span><span class="tool__tag">credentials</span></div>
+        <h3>Credential dumping</h3>
+        <p data-ar="لو الجهاز بيحتفظ بأسرار الدخول في الذاكرة، فالجهاز نفسه بقى هدف. الفكرة إن كلمة سر واحدة بتفتح أنظمة كتير.">
+          If a host keeps sign-in secrets in memory, the host becomes the target. The point is that one password often opens many systems.
+        </p>
+        <dl class="tool__spec">
+          <div><dt>Proves</dt><dd>Whether credential guard, LSA protection and rotation are real</dd></div>
+          <div><dt>Caught by</dt><dd>EDR on memory access, honey credentials, impossible travel</dd></div>
+        </dl>
+      </article>
+
+      <article class="tool" data-reveal>
+        <div class="tool__top"><span class="micro">FAMILY 04</span><span class="tool__tag">pretext</span></div>
+        <h3>Phishing infrastructure</h3>
+        <p data-ar="دومين قريب من اسم الشركة، صفحة دخول منسوخة، و قصة مقنعة. البنية التحتية دي بتتقاس بسرعة الإغلاق، مش بجودة التصميم.">
+          A lookalike domain, a copied sign-in page, and a story that fits the calendar. This infrastructure is measured by time-to-takedown, not by design quality.
+        </p>
+        <dl class="tool__spec">
+          <div><dt>Proves</dt><dd>Whether DMARC, link isolation and reporting culture work</dd></div>
+          <div><dt>Caught by</dt><dd>Domain monitoring, mail gateway detonation, user reports</dd></div>
+        </dl>
+      </article>
+    </div>
+
+    <p class="tools__legal" data-reveal data-ar="كل عائلة من دول قانونية في نطاق واحد بس: عقد موقّع، ونطاق مكتوب، وسلطة واضحة. برا النطاق ده هي جريمة، مش اختبار.">
+      Every family above is legal inside exactly one boundary: a signed contract, a written scope, and named authority. Outside it, the same action is a crime, not a test.
+    </p>
+  </div>
+</section>

@@ -1,0 +1,218 @@
+
+<section class="sect sect--ops" id="ops">
+  <div class="wrap">
+    <header class="sect__head sect__head--ops">
+      <div class="sect__label"><span>06</span> THE LAB</div>
+      <h2 class="sect__title" data-reveal data-ar="تلات طرق للدخول. هدف واحد. مفيش حاجة متفق عليها مسبقاً.">Three ways in. One target. Nothing pre-arranged.</h2>
+      <p class="sect__lead" data-reveal data-ar="ده مش فيديو. ده موقع تجريبي شغال جوه الصفحة دي، فيه تلات ثغرات من اللي بتظهر في تقارير حقيقية كل أسبوع. انت اللي بتدوس، والنتيجة بتحصل قدامك على الموقع نفسه.">
+        This is not a video. It is a working demo application inside this page with three vulnerability classes that show up in real reports every week. You press the control, and the consequence lands on the site itself.
+      </p>
+      <div class="ops__rules" data-reveal>
+        <span class="ops__rule"><i></i>Simulated target · no network calls</span>
+        <span class="ops__rule"><i></i>Payload strings abstracted</span>
+        <span class="ops__rule"><i></i>Recovery only by your action</span>
+      </div>
+    </header>
+
+    <div class="ops">
+      <div class="ops__stage">
+        <div class="stage" id="stage">
+          <div class="stage__top">
+            <span class="micro">TARGET / NILECART RETAIL PORTAL</span>
+            <div class="integrity" title="Site integrity">
+              <span class="micro">INTEGRITY</span>
+              <div class="integrity__track"><span id="integrity-bar"></span></div>
+              <b id="integrity-val">100</b>
+            </div>
+          </div>
+
+          <div class="browser" id="browser" data-state="clean" data-sqli="open" data-xss="open" data-idor="open">
+            <div class="browser__chrome">
+              <span class="browser__dot"></span><span class="browser__dot"></span><span class="browser__dot"></span>
+              <div class="browser__url">
+                <svg class="browser__lock" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M7.5 10V7.5a4.5 4.5 0 0 1 9 0V10" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="5" y="10" width="14" height="9.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+                <span class="browser__host">portal.nilecart.test</span><span class="browser__path" id="url-path">/login</span>
+              </div>
+              <div class="browser__badges">
+                <span class="badge badge--off" id="badge-waf">WAF OFF</span>
+                <span class="badge badge--off" id="badge-csp">CSP OFF</span>
+              </div>
+            </div>
+
+            <div class="browser__screen">
+              <div class="app" id="app">
+                <header class="app__bar">
+                  <div class="app__brand">
+                    <span class="app__logo" aria-hidden="true">N</span>
+                    <span class="app__name">NileCart<small>retail portal</small></span>
+                  </div>
+                  <nav class="app__nav" aria-label="Demo application">
+                    <button type="button" class="app__tab is-active" data-view="login">Sign in</button>
+                    <button type="button" class="app__tab" data-view="orders">Orders</button>
+                    <button type="button" class="app__tab" data-view="feedback">Feedback</button>
+                  </nav>
+                  <div class="app__status" id="app-status"><i></i><span>Operational</span></div>
+                </header>
+
+                <div class="app__body">
+                  <section class="app__view is-active" data-view="login">
+                    <div class="app__panel" id="login-panel">
+                      <p class="app__eyebrow">ACCOUNT</p>
+                      <h4 class="app__title">Sign in to NileCart</h4>
+                      <div class="field">
+                        <span class="field__label">Email</span>
+                        <div class="field__input"><span id="login-email">customer@nilecart.test</span></div>
+                      </div>
+                      <div class="field">
+                        <span class="field__label">Password</span>
+                        <div class="field__input"><span class="dots" id="login-pass">••••••••</span></div>
+                      </div>
+                      <button type="button" class="app__btn" id="login-btn">Sign in</button>
+                      <p class="app__hint" id="login-hint">session: guest · role: customer</p>
+                      <p class="app__sqlerr" id="login-err" hidden>query: SELECT * FROM users WHERE email = '<span id="login-err-input">…</span>'</p>
+                    </div>
+
+                    <div class="app__panel app__panel--admin" id="admin-panel" hidden>
+                      <div class="app__panel-head">
+                        <p class="app__eyebrow">ADMIN SESSION · ESCALATED</p>
+                        <span class="chip chip--crit">role: admin</span>
+                      </div>
+                      <h4 class="app__title">Users</h4>
+                      <table class="app__table">
+                        <thead><tr><th>id</th><th>email</th><th>role</th><th>hash</th></tr></thead>
+                        <tbody>
+                          <tr><td>001</td><td>a•••@nilecart.test</td><td>owner</td><td>$2y$10$Qx…</td></tr>
+                          <tr><td>002</td><td>m•••@nilecart.test</td><td>staff</td><td>$2y$10$Ld…</td></tr>
+                          <tr><td>003</td><td>s•••@gmail.test</td><td>customer</td><td>$2y$10$8a…</td></tr>
+                          <tr><td>004</td><td>k•••@nilecart.test</td><td>customer</td><td>$2y$10$Vc…</td></tr>
+                          <tr class="app__table-more"><td>…</td><td>1,280 more rows</td><td></td><td></td></tr>
+                        </tbody>
+                      </table>
+                      <p class="app__leak">One text field returned 1,284 rows and an administrator session.</p>
+                    </div>
+                  </section>
+
+                  <section class="app__view" data-view="orders">
+                    <p class="app__eyebrow">ORDERS</p>
+                    <article class="order">
+                      <header><h4>Order #1042</h4><span class="chip chip--ok">yours</span></header>
+                      <ul><li><span>Wireless keyboard</span><b>EGP 1,450</b></li><li><span>Shipping</span><b>EGP 60</b></li></ul>
+                      <footer><span>card ···· 8821</span><span>14 El Batal St, Giza</span></footer>
+                    </article>
+                    <article class="order order--victim" id="order-victim" hidden>
+                      <header><h4>Order #1044</h4><span class="chip chip--crit">not yours</span></header>
+                      <ul><li><span>Smart watch</span><b>EGP 6,300</b></li><li><span>Shipping</span><b>EGP 75</b></li></ul>
+                      <footer><span>card ···· 4412</span><span>Mona Adel · 010 7742 ·•• 34, Zamalek</span></footer>
+                      <p class="order__flag">No ownership check on the order id. Changing 1042 to 1044 returned another customer's record.</p>
+                    </article>
+                    <p class="app__hint" id="orders-hint">GET /orders/1042 · authorised for this session</p>
+                  </section>
+
+                  <section class="app__view" data-view="feedback">
+                    <p class="app__eyebrow">FEEDBACK</p>
+                    <div class="comments" id="comments">
+                      <article class="comment"><b>Salma</b><p>Fast delivery, thank you.</p></article>
+                      <article class="comment"><b>Omar</b><p>The keyboard works well.</p></article>
+                    </div>
+                    <form class="app__form" id="feedback-form" autocomplete="off">
+                      <textarea id="feedback-text" rows="2" readonly aria-label="Feedback"></textarea>
+                      <button type="button" class="app__btn" id="feedback-btn">Post</button>
+                    </form>
+                    <p class="app__hint" id="feedback-hint">Comments are stored and shown to every visitor.</p>
+                  </section>
+                </div>
+
+                <div class="app__secops" id="app-secops" hidden>
+                  <b>SECOPS VERIFIED</b>
+                  <span>CSP enforced · WAF active · 0 open findings · audit log streaming</span>
+                </div>
+
+                <div class="deface" id="deface" hidden>
+                  <div class="deface__inner">
+                    <p class="deface__big">0WN3D</p>
+                    <p class="deface__sub">stored script running in every visitor's browser</p>
+                    <span class="deface__tag">red_team · session nilecart</span>
+                  </div>
+                </div>
+
+                <div class="app__toast" id="app-toast" hidden></div>
+                <div class="app__scan" aria-hidden="true"></div>
+              </div>
+            </div>
+
+            <div class="browser__glitch" aria-hidden="true"></div>
+            <div class="browser__hardened" id="hardened-strip" aria-hidden="true">
+              <span>WAF ACTIVE</span><span>CSP ENFORCED</span><span>AUDIT LOG ON</span><span>SECURITY SCORE 98</span>
+            </div>
+          </div>
+
+          <div class="stage__foot">
+            <span id="stage-status">Site status: operational</span>
+            <span id="stage-findings">0 findings open</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ops__console">
+        <div class="console" id="red-console">
+          <div class="console__head">
+            <span class="console__lamp console__lamp--red" aria-hidden="true"></span>
+            <span class="console__title">RED TEAM CONSOLE</span>
+            <span class="console__tag" id="red-tag">session · nilecart</span>
+          </div>
+
+          <div class="module" data-attack="sqli">
+            <div class="module__top">
+              <span class="module__id">01</span>
+              <span class="module__class">SQL INJECTION</span>
+              <span class="chip chip--crit">CRITICAL</span>
+            </div>
+            <p class="module__desc" data-ar="صفحة الدخول بتحط الإيميل جوه استعلام SQL على طول. نص واحد بيحوّل شرط الـ WHERE لشرط صحيح دايماً.">
+              The login query pastes the email field straight into SQL. One string turns the WHERE clause into something that is always true.
+            </p>
+            <div class="module__foot">
+              <code>POST /login</code>
+              <button type="button" class="btn btn--attack" data-run="sqli">Run attack</button>
+            </div>
+            <div class="module__result" id="res-sqli" hidden></div>
+          </div>
+
+          <div class="module" data-attack="xss">
+            <div class="module__top">
+              <span class="module__id">02</span>
+              <span class="module__class">STORED XSS</span>
+              <span class="chip chip--high">HIGH</span>
+            </div>
+            <p class="module__desc" data-ar="خانة التعليقات بتعرض النص زي ما هو. سكربت متخزن مرة واحدة بيشتغل في متصفح كل زائر بعد كده.">
+              The feedback box prints what it stores. A script saved once runs in the browser of every visitor after that.
+            </p>
+            <div class="module__foot">
+              <code>POST /feedback</code>
+              <button type="button" class="btn btn--attack" data-run="xss">Run attack</button>
+            </div>
+            <div class="module__result" id="res-xss" hidden></div>
+          </div>
+
+          <div class="module" data-attack="idor">
+            <div class="module__top">
+              <span class="module__id">03</span>
+              <span class="module__class">IDOR / BROKEN ACCESS CONTROL</span>
+              <span class="chip chip--high">HIGH</span>
+            </div>
+            <p class="module__desc" data-ar="الطلب بيتقري بالـ id من غير ما يتأكد إنه بتاعك. تغيير رقم واحد بيرجّع بيانات عميل تاني.">
+              The order endpoint trusts the id in the URL and never checks who owns it. Changing one digit returns another customer's record.
+            </p>
+            <div class="module__foot">
+              <code>GET /orders/1042</code>
+              <button type="button" class="btn btn--attack" data-run="idor">Run attack</button>
+            </div>
+            <div class="module__result" id="res-idor" hidden></div>
+          </div>
+
+          <div class="console__log" id="red-log" role="log" aria-live="polite" aria-label="Red team console output"></div>
+
+          <div class="console__foot">
+            <span>findings <b id="finding-count">0</b> / 3</span>
+            <button type="button" class="linkbtn" id="reset-lab">reset session</button>
+          </div>
+        </div>

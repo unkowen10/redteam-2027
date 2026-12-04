@@ -1,0 +1,101 @@
+
+        <div class="console console--blue" id="blue">
+          <div class="console__head">
+            <span class="console__lamp console__lamp--cyan" aria-hidden="true"></span>
+            <span class="console__title">BLUE TEAM CONSOLE</span>
+            <span class="console__tag">SOC · detection &amp; response</span>
+          </div>
+
+          <p class="console__intro" data-ar="الدفاع مش إنك تبقى صح مرة واحدة. الدفاع إنك تبقى صح كل مرة. كل finding هنا ليه سبب جذري، وإصلاح، واختبار بيثبت إن الإصلاح شغال.">
+            Defence is not being right once. It is being right every time. Every finding here gets a root cause, a fix, and a test that proves the fix holds.
+          </p>
+
+          <div class="patch" data-patch="sqli">
+            <div class="patch__top">
+              <span class="patch__id">F-01</span>
+              <span class="patch__name">SQL injection · login</span>
+              <span class="patch__state" data-patchstate>OPEN</span>
+            </div>
+            <h4>Parameterized queries</h4>
+            <dl class="patch__spec">
+              <div><dt>Root cause</dt><dd>User input is concatenated into the query string, so the database parses it as code.</dd></div>
+              <div><dt>Fix</dt><dd>Bind email and password as parameters. The driver sends them as values; the SQL text never changes shape.</dd></div>
+              <div><dt>Verify</dt><dd>Replay the same input: zero rows returned, attempt logged, no session issued.</dd></div>
+            </dl>
+            <button type="button" class="btn btn--fix" data-fix="sqli">Deploy patch</button>
+            <p class="patch__log" data-patchlog>Not applied. The login endpoint is still open.</p>
+          </div>
+
+          <div class="patch" data-patch="xss">
+            <div class="patch__top">
+              <span class="patch__id">F-02</span>
+              <span class="patch__name">Stored XSS · feedback</span>
+              <span class="patch__state" data-patchstate>OPEN</span>
+            </div>
+            <h4>Output encoding and a Content-Security-Policy</h4>
+            <dl class="patch__spec">
+              <div><dt>Root cause</dt><dd>Stored text is rendered as markup, so a saved script becomes executable for every reader.</dd></div>
+              <div><dt>Fix</dt><dd>Encode on output, allow only plain text in comments, and ship a CSP that refuses inline script.</dd></div>
+              <div><dt>Verify</dt><dd>The same comment renders as visible characters, the CSP blocks execution, and the browser reports a violation.</dd></div>
+            </dl>
+            <button type="button" class="btn btn--fix" data-fix="xss">Deploy patch</button>
+            <p class="patch__log" data-patchlog>Not applied. Comments still render as markup.</p>
+          </div>
+
+          <div class="patch" data-patch="idor">
+            <div class="patch__top">
+              <span class="patch__id">F-03</span>
+              <span class="patch__name">IDOR · orders</span>
+              <span class="patch__state" data-patchstate>OPEN</span>
+            </div>
+            <h4>Server-side authorization on every object</h4>
+            <dl class="patch__spec">
+              <div><dt>Root cause</dt><dd>The endpoint authenticates the request but never checks that the object belongs to the caller.</dd></div>
+              <div><dt>Fix</dt><dd>Resolve ownership on the server for each id and return 404 rather than 403, so ids cannot be enumerated.</dd></div>
+              <div><dt>Verify</dt><dd>Request 1044 again from this session: not found, and the attempt appears in the audit log.</dd></div>
+            </dl>
+            <button type="button" class="btn btn--fix" data-fix="idor">Deploy patch</button>
+            <p class="patch__log" data-patchlog>Not applied. Any order id still resolves.</p>
+          </div>
+
+          <div class="harden" id="harden">
+            <div class="harden__head">
+              <span class="micro">HARDENING REPORT</span>
+              <span class="harden__score"><b id="harden-score">42</b><span>/ 100</span></span>
+            </div>
+            <div class="harden__grid">
+              <ul class="harden__list" id="harden-list">
+                <li data-h="sqli"><i></i>Parameterized queries</li>
+                <li data-h="xss"><i></i>Output encoding + CSP</li>
+                <li data-h="idor"><i></i>Ownership checks</li>
+                <li data-h="waf"><i></i>WAF rules enabled</li>
+                <li data-h="audit"><i></i>Audit logging</li>
+                <li data-h="rate"><i></i>Login rate limiting</li>
+              </ul>
+              <div class="harden__headers">
+                <p class="micro">RESPONSE HEADERS</p>
+                <pre id="harden-headers">HTTP/1.1 200 OK
+server: nilecart-edge
+content-type: text/html
+x-frame-options: DENY
+referrer-policy: same-origin</pre>
+              </div>
+            </div>
+            <div class="harden__audit">
+              <p class="micro">AUDIT LOG</p>
+              <ul id="audit-log">
+                <li class="audit--idle">no events · target unpatched</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn--verify" id="verify-all" disabled>Re-run all three attacks</button>
+            <p class="harden__note" id="harden-note" data-ar="الإصلاح مش بيحصل لوحده. الموقع بيفضل مكسور لحد ما تدوس Deploy patch، وكل patch بيرجّع جزء من السلامة.">
+              Nothing heals on its own. The site stays broken until a patch is deployed, and each patch returns part of the integrity it lost.
+            </p>
+          </div>
+
+          <div class="console__log console__log--blue" id="blue-log" role="log" aria-live="polite" aria-label="Blue team console output"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
